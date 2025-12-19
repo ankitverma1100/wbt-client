@@ -5,7 +5,7 @@ import moment from "moment";
 
 const LedgerDetails = () => {
   const { id } = useParams();
-  const [betTrigger, { data: ledgerBetData, isLoading }] =
+  const [betTrigger, { data: ledgerBetData }] =
     useGetLedgerBetDetailsMutation();
 
   useEffect(() => {
@@ -18,6 +18,7 @@ const LedgerDetails = () => {
   const fancyWon = ledgerBetData?.data?.sessionWon;
   const totalCommission = ledgerBetData?.data?.totalCommission;
   const totalWon = ledgerBetData?.data?.totalWon;
+  const tossWon = ledgerBetData?.data?.tossWon;
   return (
     <>
       <div className="container ">
@@ -194,7 +195,9 @@ const LedgerDetails = () => {
                                           style={{
                                             backgroundColor: "#FFFFFF",
                                           }}>
-                                          {Number(items?.rate * 100)?.toFixed(2)}
+                                          {Number(items?.rate * 100)?.toFixed(
+                                            2
+                                          )}
                                         </td>
                                         <td
                                           align="center"
@@ -262,6 +265,107 @@ const LedgerDetails = () => {
               </tbody>
             </table>
           </div>
+          <br />
+          <div className="my-ledger-data-table">
+            <div className="page_head" style={{ marginBottom: "1px" }}>
+              <h6 style={{ fontWeight: "bold", fontSize: 13 }}>Toss Bets</h6>
+            </div>
+
+            <table
+              className="ledger-data"
+              width="100%"
+              border={0}
+              cellPadding={20}
+              cellSpacing={2}>
+              <tbody>
+                <tr
+                  style={{
+                    verticalAlign: "middle",
+                    textAlign: "center",
+                    paddingRight: 5,
+                    color: "#fff",
+                    backgroundColor: "#2A363B",
+                  }}>
+                  <td
+                    width="25%"
+                    height={35}
+                    align="center"
+                    valign="middle"
+                    className="font_text_white10px">
+                    Team Name
+                  </td>
+
+                  <td
+                    width="15%"
+                    align="center"
+                    valign="middle"
+                    className="font_text_white10px">
+                    Rate
+                  </td>
+                  <td
+                    width="15%"
+                    align="center"
+                    valign="middle"
+                    className="font_text_white10px">
+                    Amount
+                  </td>
+                  <td
+                    width="15%"
+                    align="center"
+                    valign="middle"
+                    className="font_text_white10px">
+                    Mode
+                  </td>
+                  <td
+                    width="15%"
+                    align="center"
+                    valign="middle"
+                    className="font_text_white10px">
+                    Won By
+                  </td>
+                  <td
+                    width="15%"
+                    align="center"
+                    valign="middle"
+                    className="font_text_white10px">
+                    P&L
+                  </td>
+                </tr>
+                {ledgerBetData?.data?.tossBets?.map((items) => {
+                  const totalPnl =
+                    (items?.pnl1 || 0) +
+                    (items?.pnl2 || 0) +
+                    (items?.pnl3 || 0);
+                  return (
+                    <tr
+                      style={{
+                        backgroundColor: "#FFFFFF",
+                      }}>
+                      <td align="center" valign="middle">
+                        {items?.selectionName}
+                      </td>
+
+                      <td align="center" valign="middle">
+                        {items?.rate}
+                      </td>
+                      <td align="center" valign="middle">
+                        {items?.amount}
+                      </td>
+                      <td align="center" valign="middle">
+                        {items?.mode}
+                      </td>
+                      <td align="center" valign="middle">
+                        {ledgerBetData?.data?.wonBy}
+                      </td>
+                      <td align="center" valign="middle">
+                        {items?.netPnl?.toFixed(2)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
 
           <div className="my-ledger-data-table" style={{ overflow: "scroll" }}>
             <table width="100%" border={0} cellSpacing={0} cellPadding={0}>
@@ -292,7 +396,7 @@ const LedgerDetails = () => {
                                     align="center"
                                     className="TeamCombo"
                                     style={{
-                                      backgroundColor: "rgb(245, 34, 45)",
+                                      backgroundColor: "var(--bg-color)",
                                     }}>
                                     <p
                                       style={{
@@ -575,6 +679,51 @@ const LedgerDetails = () => {
                         }}>
                         You {matchWon && matchWon > 0 ? "Won" : "Lost"}{" "}
                         {matchWon}
+                        /- Coins.
+                      </p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="my-ledger-data-table">
+              <table width="100%" border={0} cellSpacing={0} cellPadding={0}>
+                <tbody>
+                  <tr>
+                    <td
+                      height={30}
+                      align="center"
+                      className="TeamCombo"
+                      style={{
+                        backgroundColor: "#2A363B",
+                      }}>
+                      <p
+                        style={{
+                          color: "#FFF",
+                          fontSize: 13,
+                          fontWeight: "bold",
+                          marginBottom: 0,
+                        }}>
+                        Toss Plus Minus
+                      </p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      height={30}
+                      align="center"
+                      className="TeamCombo"
+                      style={{
+                        backgroundColor: "#fff",
+                      }}>
+                      <p
+                        style={{
+                          fontSize: 14,
+                          fontWeight: "bold",
+                          marginBottom: 0,
+                          color: tossWon && tossWon > 0 ? "green" : "red",
+                        }}>
+                        You {tossWon && tossWon > 0 ? "Won" : "Lost"} {tossWon}
                         /- Coins.
                       </p>
                     </td>

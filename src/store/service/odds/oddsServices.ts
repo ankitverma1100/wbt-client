@@ -36,8 +36,8 @@ export const oddsData = createApi({
     }),
     oddsData: build.query<oddsResponse, string | undefined>({
       query: (agrs) => ({
-        // url: `/betfair_api/fancy/${agrs}`,
-        url: `/betfair_api/fancy/sap/${agrs}`,
+        url: `/betfair_api/fancy/${agrs}`,
+        // url: `/betfair_api/fancy/sap/${agrs}`,
         method: "GET",
       }),
     }),

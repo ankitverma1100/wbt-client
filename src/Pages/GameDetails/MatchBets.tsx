@@ -166,6 +166,111 @@ const MatchBets = () => {
             fontSize: "14px ",
             fontFamily: '"Roboto"',
           }}>
+          TOSS BETS
+        </h6>
+      </div>
+
+      <div className="overflow-responsive">
+        <table
+          width="100%"
+          cellSpacing={2}
+          cellPadding={2}
+          border={0}
+          className="table compete-game-"
+          style={{ whiteSpace: "nowrap", tableLayout: "auto" }}>
+          <thead>
+            <tr>
+              <td
+                className="FontTextWhite10px border"
+                style={{
+                  color: "#fff ",
+                  background: "var(--bg-color)",
+                }}
+                height={25}
+                align="center">
+                TEAM{" "}
+              </td>
+              <td
+                className="FontTextWhite10px border"
+                style={{ color: "#fff ", background: "var(--bg-color)" }}
+                valign="middle"
+                align="center">
+                RATE
+              </td>
+              <td
+                className="FontTextWhite10px border"
+                style={{ color: "#fff ", background: "var(--bg-color)" }}
+                valign="middle"
+                align="center">
+                AMOUNT
+              </td>
+              <td
+                className="FontTextWhite10px border"
+                style={{ color: "#fff ", background: "var(--bg-color)" }}
+                align="center">
+                MODE
+              </td>
+            </tr>
+          </thead>
+          <tbody id="MyTeamBets">
+            {data?.data?.TOSS?.map((items) => {
+              return (
+                // #a7d8fd
+                <tr
+                  style={{
+                    borderBottom: "1px solid #3d8282",
+                    background: items?.back ? "#a7d8fd" : "#f9c9d4",
+                  }}>
+                  <td
+                    style={{
+                      borderRight: "1px solid #3d8282",
+                      borderBottom: "1px solid #3d8282",
+                      whiteSpace: "wrap",
+                    }}>
+                    {items?.nation}
+                  </td>
+                  <td
+                    style={{
+                      textAlign: "center",
+                      borderRight: "1px solid #3d8282",
+                      borderBottom: "1px solid #3d8282",
+                    }}>
+                    {items?.priveValue}
+                  </td>
+                  <td
+                    style={{
+                      textAlign: "center",
+                      borderRight: "1px solid #3d8282",
+                      borderBottom: "1px solid #3d8282",
+                    }}>
+                    {items?.amount}
+                  </td>
+                  <td
+                    style={{
+                      textAlign: "center",
+                      borderRight: "1px solid #3d8282",
+                      borderBottom: "1px solid #3d8282",
+                    }}>
+                    {items?.back ? "LAGAI" : "KHAI"}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <br />
+      <div
+        className="fancybetdiv text-center"
+        style={{ background: "#2a363b", padding: 2, letterSpacing: 1 }}>
+        <h6
+          className="mb-0"
+          style={{
+            color: "#fff",
+            fontWeight: "bold",
+            fontSize: "14px ",
+            fontFamily: '"Roboto"',
+          }}>
           FANCY BETS
         </h6>
       </div>

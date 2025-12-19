@@ -209,7 +209,23 @@ const GameDetails = () => {
               focusAmountInput={focusAmountInput}
               oddsPnl={oddsPnl?.data}
               minMax={marketMinMax?.data}
+              title={"Bookmaker"}
             />
+            {oddsData &&
+              oddsData?.Bookmaker?.filter(
+                (item: { t: string }) => item?.t?.toLowerCase() === "toss"
+              )?.length > 0 && (
+                <Bookmaker
+                  oddsData={oddsData?.Bookmaker?.filter(
+                    (item: { t: string }) => item?.t?.toLowerCase() === "toss"
+                  )}
+                  handleBetData={handleBetData}
+                  focusAmountInput={focusAmountInput}
+                  oddsPnl={oddsPnl?.data}
+                  minMax={marketMinMax?.data}
+                  title={"Toss"}
+                />
+              )}
             <Session
               oddsData={oddsData?.Fancy2}
               handleBetData={handleBetData}

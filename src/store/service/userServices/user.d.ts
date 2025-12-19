@@ -331,6 +331,7 @@ interface Data123 {
   totalWon: number;
   matchBets: MatchBet12[];
   sessionBets: SessionBet12[];
+  tossBets: number;
 }
 
 interface SessionBet12 {

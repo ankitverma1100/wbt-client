@@ -15,6 +15,7 @@ interface Props {
   focusAmountInput: () => void;
   oddsPnl: OdssPnl[] | undefined;
   minMax: any;
+  title: string;
 }
 
 const Bookmaker = ({
@@ -23,6 +24,7 @@ const Bookmaker = ({
   focusAmountInput,
   oddsPnl,
   minMax,
+  title,
 }: Props) => {
   const filteredBookData = (oddsData || []).filter(Boolean);
   const processedBookData = [...filteredBookData];
@@ -100,8 +102,20 @@ const Bookmaker = ({
               valign="middle"
               height={25}
               align="center">
-              Min : {Number(minMaxData?.minbet)} Max : {minMaxData?.maxbet}
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}>
+                <span>{title}</span>
+                <span>
+                  {" "}
+                  Min : {Number(minMaxData?.minbet)} Max : {minMaxData?.maxbet}
+                </span>
+              </div>
             </td>
+
             <td
               className="FontTextWhite10px"
               style={{ color: "#fff ", background: "var(--bg-color)" }}
@@ -193,7 +207,7 @@ const Bookmaker = ({
                         false,
                         true,
                         bookmaker?.b1,
-                        "Bookmaker",
+                        title,
                         bookmaker?.sid,
                         bookmaker?.bs1,
                         bookmaker?.mid,
@@ -224,7 +238,7 @@ const Bookmaker = ({
                         false,
                         false,
                         bookmaker?.l1,
-                        "Bookmaker",
+                        title,
                         bookmaker?.sid,
                         bookmaker?.ls1,
                         bookmaker?.mid,
