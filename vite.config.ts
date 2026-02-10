@@ -11,8 +11,8 @@ export default defineConfig({
     host: true,
   },
   build: {
-    // outDir: "ant-client",
-    outDir: "build",
+    outDir: "ant99-client",
+    // outDir: "build",
     sourcemap: true,
   },
 });
