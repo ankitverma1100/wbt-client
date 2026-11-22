@@ -1,3 +1,5 @@
+import { BookValue, OddCell } from "./MarketPrimitives";
+
 interface Props {
   oddsData: BookmakerData[] | undefined;
   handleBetData: (
@@ -84,198 +86,97 @@ const Bookmaker = ({
     (item: any) => item?.marketid === oddsData?.[0]?.mid
   );
 
-  return (
-    <div className="overflow-responsive">
-      <table
-        width="100%"
-        cellSpacing={2}
-        cellPadding={2}
-        border={0}
-        className="table bg-white lagai_khai_tbl"
-        style={{ marginBottom: "0rem " }}>
-        <tbody>
-          <tr>
-            <td
-              className="FontTextWhite10px"
-              style={{ color: "#fff ", background: "var(--bg-color)" }}
-              width="45%"
-              valign="middle"
-              height={25}
-              align="center">
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}>
-                <span>{title}</span>
-                <span>
-                  {" "}
-                  Min : {Number(minMaxData?.minbet)} Max : {minMaxData?.maxbet}
-                </span>
-              </div>
-            </td>
+  const rows =
+    filteredBookData?.length > 3 ? filteredBookData : processedBookData;
 
-            <td
-              className="FontTextWhite10px"
-              style={{ color: "#fff ", background: "var(--bg-color)" }}
-              width="15%"
-              valign="middle"
-              align="center">
-              LAGAI
-            </td>
-            <td
-              className="FontTextWhite10px"
-              style={{ color: "#fff ", background: "var(--bg-color)" }}
-              width="15%"
-              valign="middle"
-              align="center">
-              KHAI
-            </td>
-            <td
-              className="FontTextWhite10px"
-              style={{ color: "#fff ", background: "var(--bg-color)" }}
-              width="15%"
-              valign="middle"
-              align="center">
-              POS.
-            </td>
-          </tr>
-          {(filteredBookData?.length > 3
-            ? filteredBookData
-            : processedBookData
-          )?.map((bookmaker, index: number) => {
-            const oddsData = oddsPnl?.filter(
-              (item) => item?.marketId === bookmaker?.mid
-            );
-            const oddsPnlData = oddsData?.[0]
-              ? {
-                  [oddsData?.[0].selection1]: oddsData?.[0].pnl1,
-                  [oddsData?.[0].selection2]: oddsData?.[0].pnl2,
-                  [oddsData?.[0].selection3]: oddsData?.[0].pnl3,
-                }
-              : {};
-            return (
-              <tr key={index}>
-                <td
-                  className="FontTextBlue dsk-visible"
-                  style={{ verticalAlign: "middle", background: "#fff" }}
-                  valign="middle"
-                  align="center">
-                  <span
-                    className="FontTextBlue"
-                    style={{
-                      verticalAlign: "middle",
-                      display: "flex",
-                      fontWeight: 400,
-                      paddingLeft: 10,
-                    }}>
-                    {bookmaker.nation} <br /> <span style={{ color: "#f00" }} />
-                  </span>
-                </td>
-                <td
-                  className="FontTextBlue mobi-visible"
-                  style={{ verticalAlign: "middle", background: "#fff" }}
-                  valign="middle"
-                  align="left">
-                  <span
-                    className="FontTextBlue"
-                    style={{
-                      verticalAlign: "middle",
-                      display: "flex",
-                      fontWeight: 400,
-                      paddingLeft: 10,
-                    }}>
-                    {bookmaker.nation}
-                  </span>
-                </td>
-                <td
-                  style={{
-                    verticalAlign: "middle",
-                    backgroundColor: "#FFF",
-                    fontWeight: 600,
-                    color: "#3920ce ",
-                    fontSize: "16px",
-                    cursor: "pointer",
-                  }}
-                  valign="middle"
-                  color="green"
-                  align="center"
-                  onClick={() => {
-                    if (bookmaker?.gstatus.toLowerCase() !== "suspended") {
-                      handleBetData(
-                        false,
-                        true,
-                        bookmaker?.b1,
-                        title,
-                        bookmaker?.sid,
-                        bookmaker?.bs1,
-                        bookmaker?.mid,
-                        bookmaker?.nation,
-                        "LAGAI",
-                        new Date()
-                      );
-                      focusAmountInput();
-                    }
-                  }}>
-                  {bookmaker?.gstatus.toLowerCase() !== "suspended"
-                    ? bookmaker.b1
-                    : "0.0"}
-                </td>
-                <td
-                  className="textTeamHead"
-                  style={{
-                    verticalAlign: "middle",
-                    background: "#FFF",
-                    color: "#e02131 ",
-                    fontWeight: 600,
-                    fontSize: "16px",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => {
-                    if (bookmaker?.gstatus.toLowerCase() !== "suspended") {
-                      handleBetData(
-                        false,
-                        false,
-                        bookmaker?.l1,
-                        title,
-                        bookmaker?.sid,
-                        bookmaker?.ls1,
-                        bookmaker?.mid,
-                        bookmaker?.nation,
-                        "KHAI",
-                        new Date()
-                      );
-                      focusAmountInput();
-                    }
-                  }}
-                  valign="middle"
-                  align="center">
-                  {bookmaker?.gstatus.toLowerCase() !== "suspended"
-                    ? bookmaker.l1
-                    : "0.0"}
-                </td>
-                <td
-                  className="FontTextWhite"
-                  id="Positiont562"
-                  style={{
-                    color:
-                      oddsPnlData[parseInt(bookmaker?.sid)] > 0
-                        ? "green"
-                        : "#f00",
-                    fontWeight: 400,
-                    verticalAlign: "middle",
-                    background: "#FFF",
-                  }}
-                  valign="middle"
-                  align="center">
-                  {oddsPnlData[parseInt(bookmaker?.sid)] || 0}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+  if (!rows.length) return null;
+
+  return (
+    <div className="game-market market-2 ant-market bookmaker-market-table">
+      <div className="market-title">
+        <span>{title}</span>
+      </div>
+      <div className="market-header">
+        <div className="market-nation-detail">
+          <span className="market-nation-name">
+            Min: {Number(minMaxData?.minbet || 0)} Max: {minMaxData?.maxbet ?? "-"}
+          </span>
+        </div>
+        <div className="market-odd-box back">
+          <b>LAGAI</b>
+        </div>
+        <div className="market-odd-box lay">
+          <b>KHAI</b>
+        </div>
+      </div>
+      <div className="market-body">
+        {rows.map((bookmaker, index: number) => {
+          const pnlForMarket = oddsPnl?.filter(
+            (item) => item?.marketId === bookmaker?.mid
+          );
+          const oddsPnlData: Record<string, number> = pnlForMarket?.[0]
+            ? {
+                [pnlForMarket[0].selection1]: pnlForMarket[0].pnl1,
+                [pnlForMarket[0].selection2]: pnlForMarket[0].pnl2,
+                [pnlForMarket[0].selection3]: pnlForMarket[0].pnl3,
+              }
+            : {};
+          const suspended = bookmaker?.gstatus?.toLowerCase() === "suspended";
+          const position = oddsPnlData[parseInt(bookmaker?.sid)] || 0;
+
+          return (
+            <div
+              key={index}
+              className={`market-row ${suspended ? "suspended-row" : ""}`.trim()}
+              data-title={suspended ? bookmaker?.gstatus : undefined}>
+              <div className="market-nation-detail">
+                <span className="market-nation-name">{bookmaker.nation}</span>
+                <BookValue value={position} />
+              </div>
+              <OddCell
+                className="market-odd-box back"
+                odd={suspended ? undefined : bookmaker?.b1}
+                onClick={() => {
+                  if (suspended) return;
+                  handleBetData(
+                    false,
+                    true,
+                    bookmaker?.b1,
+                    title,
+                    bookmaker?.sid,
+                    bookmaker?.bs1,
+                    bookmaker?.mid,
+                    bookmaker?.nation,
+                    "LAGAI",
+                    new Date()
+                  );
+                  focusAmountInput();
+                }}
+              />
+              <OddCell
+                className="market-odd-box lay"
+                odd={suspended ? undefined : bookmaker?.l1}
+                onClick={() => {
+                  if (suspended) return;
+                  handleBetData(
+                    false,
+                    false,
+                    bookmaker?.l1,
+                    title,
+                    bookmaker?.sid,
+                    bookmaker?.ls1,
+                    bookmaker?.mid,
+                    bookmaker?.nation,
+                    "KHAI",
+                    new Date()
+                  );
+                  focusAmountInput();
+                }}
+              />
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 };

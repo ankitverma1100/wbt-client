@@ -1,66 +1,52 @@
-import { Outlet } from "react-router-dom";
-import Header from "../../Component/Header/Header";
-import Balance from "../Balance";
-// import News from "../News";
-import AppSidebar from "../../Component/LeftSide/AppSidebar";
 import { useEffect, useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import Header from "../../Component/Header/Header";
+import AppSidebar from "../../Component/LeftSide/AppSidebar";
+import Footer from "../Footer";
 import { useGetUserBalanceQuery } from "../../store/service/userServices/userServices";
-// import Loder from "../Loder";
-// import Rule from "../../Pages/Rule/Rule";
+
+/** Page-type class used by the unicric stylesheet to size the centre column. */
+const getPageClass = (pathname: string) => {
+  if (pathname.includes("/match-deatils/") || /\/main\/casino\/[^/]+/.test(pathname))
+    return "detail-page";
+  if (/\/main\/(dashboard|matches)\b/.test(pathname)) return "home-page";
+  if (/\/main\/(casino|freegames)\b/.test(pathname)) return "list-page";
+  return "report-page";
+};
 
 const PageLayout = () => {
-  const [visible, setVisible] = useState(false);
-
-  const onClose = () => {
-    setVisible(!visible);
-  };
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { pathname } = useLocation();
 
   const { data: userBalance } = useGetUserBalanceQuery(undefined, {
     pollingInterval: 1000,
     refetchOnMountOrArgChange: true,
   });
 
- 
+  // Close the mobile sidebar whenever the route changes.
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [pathname]);
+
+  const pageClass = getPageClass(pathname);
+
   return (
-    <>
-      <Header onClose={onClose} userBalance={userBalance?.data?.balance} />
-      <Balance userBalance={userBalance?.data} />
-      {/* <Rule /> */}
-      <Outlet />
-      <AppSidebar visible={visible} onClose={onClose} />
-    </>
-    // <div className="ptr">
-    //   <div
-    //     className="ptr__children"
-    //     style={{ overflow: "hidden auto", transform: "unset" }}>
-    //     <section className="ant-layout ant-layout-has-sider gx-app-layout">
-    //       <aside
-    //         className="ant-layout-sider ant-layout-sider-dark gx-app-sidebar gx-collapsed-sidebar gx-layout-sider-dark"
-    //         style={{
-    //           flex: "0 0 200px",
-    //           maxWidth: 200,
-    //           minWidth: 200,
-    //           width: 200,
-    //         }}>
-    //         <div className="ant-layout-sider-children" />
-    //       </aside>
-    //       <section className="ant-layout">
-    //         <Header onClose={onClose} />
+    <div className="wrapper">
+      <Header
+        onMenuClick={() => setSidebarOpen(true)}
+        userBalance={userBalance?.data}
+      />
 
-    //         <News />
-    //         <Balance />
-    //         <main className="ant-layout-content gx-layout-content   ">
-    //           <Outlet />
-    //         </main>
-    //       </section>
-    //       <div className="notification-container notification-container-empty">
-    //         <div />
-    //       </div>
-    //     </section>
-    //     <AppSidebar visible={visible} onClose={onClose} />
-    //   </div>
+      <div className="main-container">
+        <AppSidebar visible={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+        <div
+          className={`center-main-container ${pageClass}`}>
+          <Outlet />
+        </div>
+      </div>
 
-    // </div>
+      <Footer />
+    </div>
   );
 };
 

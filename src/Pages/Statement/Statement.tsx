@@ -1,110 +1,91 @@
-import { useNavigate } from "react-router-dom";
-import "./style.scss";
-import { useGetUserchpdtlMutation } from "../../store/service/userServices/userServices";
 import { useEffect, useState } from "react";
-import { DatePicker } from "antd";
 import dayjs from "dayjs";
 import moment from "moment";
+import { useGetUserchpdtlMutation } from "../../store/service/userServices/userServices";
+import ReportCard from "../../Common/uc/ReportCard";
+import Pagination from "../../Common/uc/Pagination";
 
-const { RangePicker } = DatePicker;
+const FILTERS = [
+  { value: "ALL", label: "All" },
+  { value: "PNL", label: "P&L" },
+  { value: "ACCOUNT", label: "Account" },
+];
 
 const Statement = () => {
-  const nav = useNavigate();
-  const [dateRange, setDateRange] = useState<[string, string]>([
-    dayjs().subtract(7, "day").format("YYYY-MM-DD"),
-    dayjs().format("YYYY-MM-DD"),
-  ]);
+  const [fromDate, setFromDate] = useState(
+    dayjs().subtract(7, "day").format("YYYY-MM-DD")
+  );
+  const [toDate, setToDate] = useState(dayjs().format("YYYY-MM-DD"));
   const [filterType, setFilterType] = useState("ALL");
-  const [trigger, { data }] = useGetUserchpdtlMutation();
-
-  // Pagination states
+  const [trigger, { data, isLoading }] = useGetUserchpdtlMutation();
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
 
   useEffect(() => {
-    trigger({
-      detailType: filterType,
-      fromDate: dateRange[0],
-      toDate: dateRange[1],
-      userId: "",
-    });
-    setCurrentPage(1); // Reset to first page when filter or date changes
-  }, [filterType, dateRange]);
+    trigger({ detailType: filterType, fromDate, toDate, userId: "" });
+    setCurrentPage(1);
+  }, [filterType, fromDate, toDate]);
 
-  const handleDateChange = (dates: any) => {
-    if (dates && dates.length === 2) {
-      setDateRange([
-        dates[0].format("YYYY-MM-DD"),
-        dates[1].format("YYYY-MM-DD"),
-      ]);
-    }
-  };
-
-  // Pagination logic
-  const totalEntries = data?.data?.length || 0;
+  const rows = data?.data || [];
+  const totalEntries = rows.length;
   const totalPages = Math.ceil(totalEntries / rowsPerPage);
-  const paginatedData =
-    data?.data?.slice(
-      (currentPage - 1) * rowsPerPage,
-      currentPage * rowsPerPage
-    ) || [];
+  const paginatedData = rows.slice(
+    (currentPage - 1) * rowsPerPage,
+    currentPage * rowsPerPage
+  );
 
   return (
-    <div className="container mobile-padding-0 statement-page">
-      <div className="menu mt-0 mt-md-2 w-100" id="menu">
-        <ul className="nav" style={{ display: "block" }}>
-          <li className="back-main-menu">
-            <a onClick={() => nav(-1)}>BACK TO MAIN MENU</a>
-          </li>
-        </ul>
-      </div>
-
-      <div className="page_head">
-        <h6>MY ACCOUNT STATEMENT ({totalEntries})</h6>
-      </div>
-
-      <div className="row calenderdiv">
-        <div className="col-md-6">
-          <div className="calender">
-            <RangePicker
-              value={[dayjs(dateRange[0]), dayjs(dateRange[1])]}
-              onChange={handleDateChange}
-            />
+    <ReportCard title={`Account Statement (${totalEntries})`}>
+      <div className="report-form account-statement-form">
+        <div className="row row5">
+          <div className="col-lg-2 col-md-3 col-6 account-statement-date">
+            <div className="mb-2 custom-datepicker">
+              <input
+                type="date"
+                className="form-control"
+                value={fromDate}
+                max={toDate}
+                onChange={(event) => event.target.value && setFromDate(event.target.value)}
+              />
+            </div>
+          </div>
+          <div className="col-lg-2 col-md-3 col-6 account-statement-date">
+            <div className="mb-2 custom-datepicker">
+              <input
+                type="date"
+                className="form-control"
+                value={toDate}
+                min={fromDate}
+                onChange={(event) => event.target.value && setToDate(event.target.value)}
+              />
+            </div>
+          </div>
+          <div className="col-lg-3 col-md-4">
+            <div className="mb-2 btn-group w-100" role="group" aria-label="Statement type">
+              {FILTERS.map((filter) => (
+                <button
+                  key={filter.value}
+                  type="button"
+                  className={`btn ${
+                    filterType === filter.value ? "btn-primary" : "btn-outline-secondary"
+                  }`}
+                  onClick={() => setFilterType(filter.value)}>
+                  {filter.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-        <div className="col-md-6">
-          <div className="btn-group" role="group" aria-label="buttonFilter">
-            <button
-              type="button"
-              className="btn btn-sm btn-primary btn_filter"
-              onClick={() => setFilterType("ALL")}>
-              All
-            </button>
-            <button
-              type="button"
-              className="btn btn-sm btn-primary btn_filter"
-              onClick={() => setFilterType("PNL")}>
-              P&amp;L
-            </button>
-            <button
-              type="button"
-              className="btn btn-sm btn-primary btn_filter"
-              onClick={() => setFilterType("ACCOUNT")}>
-              Account
-            </button>
-          </div>
-        </div>
-      </div>
 
-      <div className="statement-table">
-        <div className="dataTables_wrapper no-footer">
-          <div className="dataTables_length">
-            <label>
-              Show{" "}
+        <div className="row row5 mt-2 justify-content-between">
+          <div className="col-lg-2 col-6">
+            <div className="mb-2 input-group position-relative">
+              <span className="me-2">Show</span>
               <select
+                className="form-select"
                 value={rowsPerPage}
-                onChange={(e) => {
-                  setRowsPerPage(Number(e.target.value));
+                onChange={(event) => {
+                  setRowsPerPage(Number(event.target.value));
                   setCurrentPage(1);
                 }}>
                 {[10, 25, 50, 100].map((size) => (
@@ -112,86 +93,116 @@ const Statement = () => {
                     {size}
                   </option>
                 ))}
-              </select>{" "}
-              entries
-            </label>
-          </div>
-
-          <table className="table statement-datatable dataTable no-footer">
-            <thead>
-              <tr>
-                <th style={{ width: 123 }}>DATE</th>
-                <th style={{ width: 196 }}>DESCRIPTION</th>
-                <th style={{ width: 97 }}>CREDIT</th>
-                <th style={{ width: 82 }}>DEBIT</th>
-                <th style={{ width: 99 }}>Comm+</th>
-                <th style={{ width: 119 }}>BALANCE</th>
-              </tr>
-            </thead>
-            <tbody>
-              {paginatedData.map((item, index) => (
-                <tr key={index}>
-                  <td style={{ whiteSpace: "nowrap" }}>
-                    {moment(item?.date).format("DD MMM YY")}
-                  </td>
-                  <td>{item?.description}</td>
-                  <td className="text-primary text-center">
-                    {item?.credit?.toFixed(2)}
-                  </td>
-                  <td className="text-danger text-center">
-                    {item?.debit?.toFixed(2)}
-                  </td>
-                  <td className="text-primary text-center">0.00</td>
-                  <td className="text-center">{item?.closing?.toFixed(2)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-
-          {/* Pagination Controls */}
-          <div className="pagination_main">
-            <div className="dataTables_info">
-              Showing{" "}
-              {Math.min((currentPage - 1) * rowsPerPage + 1, totalEntries)} to{" "}
-              {Math.min(currentPage * rowsPerPage, totalEntries)} of{" "}
-              {totalEntries} entries
-            </div>
-            <div className="pagination-controls">
-              <button
-                onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-                disabled={currentPage === 1}>
-                Prev
-              </button>
-
-              {Array.from({ length: totalPages }, (_, i) => (
-                <button
-                  key={i}
-                  className={currentPage === i + 1 ? "active" : ""}
-                  onClick={() => setCurrentPage(i + 1)}>
-                  {i + 1}
-                </button>
-              ))}
-
-              <button
-                onClick={() =>
-                  setCurrentPage((p) => Math.min(p + 1, totalPages))
-                }
-                disabled={currentPage === totalPages}>
-                Next
-              </button>
+              </select>
+              <span className="ms-2">Entries</span>
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="menu mt-2 w-100" id="menu">
-        <ul className="nav" style={{ display: "block" }}>
-          <li className="back-main-menu">
-            <a onClick={() => nav(-1)}>BACK TO MAIN MENU</a>
-          </li>
-        </ul>
+        {/* Phones: card per entry so credit/debit/balance are always visible. */}
+        <div className="ledger-cards statement-cards mt-2 d-md-none">
+          {isLoading ? (
+            <div className="ledger-card-empty">Loading...</div>
+          ) : paginatedData.length ? (
+            paginatedData.map((item: any, index: number) => {
+              const credit = Number(item?.credit) || 0;
+              const debit = Number(item?.debit) || 0;
+              const closing = Number(item?.closing) || 0;
+              return (
+                <div key={index} className="ledger-card">
+                  <div className="ledger-card-main">
+                    <span className="ledger-card-title">{item?.description}</span>
+                    <span className="ledger-card-meta">
+                      {moment(item?.date).format("DD MMM YY, hh:mm A")}
+                    </span>
+                  </div>
+                  <div className="ledger-card-amounts">
+                    <span
+                      className={
+                        credit ? "text-success" : debit ? "text-danger" : ""
+                      }>
+                      {credit
+                        ? `+${credit.toFixed(2)}`
+                        : debit
+                          ? `-${Math.abs(debit).toFixed(2)}`
+                          : "0.00"}
+                    </span>
+                    <span
+                      className={`ledger-card-balance ${
+                        closing < 0 ? "text-danger" : "text-success"
+                      }`}>
+                      {closing.toFixed(2)}
+                    </span>
+                  </div>
+                </div>
+              );
+            })
+          ) : (
+            <div className="ledger-card-empty">No records found</div>
+          )}
+        </div>
+
+        <div className="mt-2 table-responsive d-none d-md-block">
+          <table className="table table-bordered table-striped account-statement-table">
+            <thead>
+              <tr>
+                <th className="report-date">Date</th>
+                <th className="account-statement-remark-column">Description</th>
+                <th className="report-amount text-end">Credit</th>
+                <th className="report-amount text-end">Debit</th>
+                <th className="report-amount text-end">Comm+</th>
+                <th className="report-amount text-end">Balance</th>
+              </tr>
+            </thead>
+            <tbody>
+              {isLoading ? (
+                <tr>
+                  <td colSpan={6} className="text-center">
+                    Loading...
+                  </td>
+                </tr>
+              ) : paginatedData.length ? (
+                paginatedData.map((item: any, index: number) => (
+                  <tr key={index}>
+                    <td className="report-date text-nowrap">
+                      {moment(item?.date).format("DD MMM YY")}
+                    </td>
+                    <td className="account-statement-remark-column">
+                      {item?.description}
+                    </td>
+                    <td className="report-amount text-end text-success">
+                      {item?.credit?.toFixed(2)}
+                    </td>
+                    <td className="report-amount text-end text-danger">
+                      {item?.debit?.toFixed(2)}
+                    </td>
+                    <td className="report-amount text-end">0.00</td>
+                    <td
+                      className={`report-amount text-end ${
+                        Number(item?.closing) < 0 ? "text-danger" : "text-success"
+                      }`}>
+                      {item?.closing?.toFixed(2)}
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={6} className="text-center">
+                    No records found
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
       </div>
-    </div>
+    </ReportCard>
   );
 };
 

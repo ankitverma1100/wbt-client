@@ -336,3 +336,21 @@
 .ant-table-small {
   font-size: 14px;
 }
+
+// ---- Mobile polish ------------------------------------------------------------
+// Card rows in the video overlay use negative antd gutters that poke past the
+// screen edge on phones and cause a sideways scroll.
+.ant-video-cards > .ant-row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+@media (max-width: 767px) {
+  // Last results: centred and wrapped instead of hugging the right edge.
+  .casino-page-container .casino-last-results.casino-last-results {
+    justify-content: center !important;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 6px 4px !important;
+  }
+}

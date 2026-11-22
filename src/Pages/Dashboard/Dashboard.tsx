@@ -1,74 +1,46 @@
-import Marquee from "react-fast-marquee";
 import { Link } from "react-router-dom";
-import { useGetMessageQuery } from "../../store/service/userServices/userServices";
+import MatchTable from "../../Common/uc/MatchTable";
+import { useActiveMatches } from "../../Common/uc/useActiveMatches";
+import { LiveCasinoList } from "../../Common/uc/CasinoGrid";
+
+// Most-used first. Icons are Font Awesome so they pick up the theme colour.
+const QUICK_LINKS = [
+  { to: "/main/matches", icon: "fa-play-circle", label: "In-Play" },
+  { to: "/main/casino", icon: "fa-dice", label: "Casino" },
+  { to: "/main/freegames", icon: "fa-gamepad", label: "Free Games" },
+  { to: "/main/ledger", icon: "fa-book", label: "Ledger" },
+  { to: "/main/statement", icon: "fa-file-invoice", label: "Statement" },
+  { to: "/main/profile", icon: "fa-user", label: "Profile" },
+  { to: "/main/changepassword", icon: "fa-key", label: "Password" },
+  { to: "/main/rules", icon: "fa-info-circle", label: "Rules" },
+];
 
 const Dashboard = () => {
-  const { data } = useGetMessageQuery(undefined, {});
+  const { activeMatches, isLoading } = useActiveMatches();
 
-  // console.log(data, "datadatadata")
   return (
-    <>
-      <div className="page-body">
-        <div className="">
-          <Marquee
-            style={{
-              background: "black",
-              color: "white",
-              textTransform: "uppercase",
-              padding: "0",
-              fontSize: "14px",
-              font: "inherit",
-            }}>
-            {data?.data}
-          </Marquee>
-        </div>
-        <div className="container">
-          <div className="row padding_space">
-            <div className="col-md-6 col-6 text-center menu-list-item">
-              <Link to="/main/matches">
-                <img src="/img/1.png" /> In Play{" "}
-              </Link>
-            </div>
-            <div className="col-md-6 col-6 text-center menu-list-item">
-              <Link to="/main/profile">
-                <img src="/img/2.png" /> Profile{" "}
-              </Link>
-            </div>
-            <div className="col-md-6 col-6 text-center menu-list-item">
-              <Link to="/main/statement">
-                <img src="/img/3.png" /> Statement{" "}
-              </Link>
-            </div>
-            <div className="col-md-6 col-6 text-center menu-list-item">
-              <Link to="/main/changepassword">
-                <img src="/img/4.png" /> Change Password
-              </Link>
-            </div>
-            <div className="col-md-6 col-6 text-center menu-list-item">
-              <Link to="/main/freegames">
-                <img src="/img/5.png" /> Free Games
-              </Link>
-            </div>
-            <div className="col-md-6 col-6 text-center menu-list-item">
-              <Link to="/main/rules">
-                <img src="/img/6.png" /> Rules
-              </Link>
-            </div>
-            <div className="col-md-6 col-6 text-center menu-list-item">
-              <Link to="/main/ledger">
-                <img src="/img/7.png" />
-                My Ledger
-              </Link>
-            </div>
-            <div className="col-md-6 col-6 text-center menu-list-item">
-              <Link to="/main/casino">
-                <img src="/img/8.png" /> Games{" "}
-              </Link>
-            </div>
-          </div>
-        </div>
+    <div className="center-container home-dashboard">
+      <div className="quick-links">
+        {QUICK_LINKS.map((item) => (
+          <Link key={item.to} to={item.to} className="quick-link">
+            <span className="quick-link-icon" aria-hidden="true">
+              <i className={`fas ${item.icon}`} />
+            </span>
+            <span className="quick-link-label">{item.label}</span>
+          </Link>
+        ))}
       </div>
-    </>
+
+      <div className="game-header mt-1">
+        <span>In Play</span>
+      </div>
+      <MatchTable matches={activeMatches} loading={isLoading} />
+
+      <div className="game-header mt-2">
+        <span>Live Casino</span>
+      </div>
+      <LiveCasinoList />
+    </div>
   );
 };
 

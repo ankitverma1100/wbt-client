@@ -1,16 +1,12 @@
 import { RouterProvider } from "react-router-dom";
-import "./index.css";
-import "./App.scss";
-import "./style.scss";
-import "./bootstrap.scss";
-import "./bootstrap4.scss";
 import { router } from "./Router";
 import { useEffect } from "react";
-import { isAntPro, themeName } from "./Pages/CasinoDetails/Constant";
+import { themeName } from "./Pages/CasinoDetails/Constant";
+import { applyThemePreset } from "./uc/theme";
 
 function App() {
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", themeName);
+    applyThemePreset(themeName);
     // if (isAntPro) {
     //   document.title = `ANTPPRO`;
     // } else {

@@ -1,12 +1,11 @@
 /* eslint-disable no-irregular-whitespace */
 import { Link } from "react-router-dom";
 import Welcome from "../../Common/Welcome";
+import ReportCard from "../../Common/uc/ReportCard";
 import { useState } from "react";
 
 const Rule = () => {
   const [open, setOpen] = useState(localStorage.getItem("isLogin"));
-
-  console.log(open, "openopenopen");
 
   const handleClose = () => {
     setOpen("0");
@@ -15,23 +14,21 @@ const Rule = () => {
   return (
     <>
       {open === "1" && <Welcome handleClose={handleClose} />}
-      <div
-        className="lang-switch-btn"
-        style={{ paddingLeft: 0, paddingRight: 0 }}>
-        <div
-          className="main_menu_btn mt-2"
-          style={{ textAlign: "center", marginBottom: 3 }}>
-          <Link className="btn rules-btn" id="create_bets" to="/main/dashboard">
-            MAIN MENU
+      <ReportCard
+        title="Rules"
+        actions={
+          <Link className="btn btn-sm btn-light" id="create_bets" to="/main/dashboard">
+            Main Menu
           </Link>
-        </div>
+        }>
+      <div className="lang-switch-btn rules-page">
         <div className="">
           <h1 style={{ textAlign: "center" }}>
             <span style={{ fontSize: 20 }}>
               <em>
                 <strong>
-                  <a className="btn btn-secondary btn-sm" href="#">
-                    <span style={{ color: "#000000" }}>Hindi</span>
+                  <a className="btn btn-primary btn-sm" href="#">
+                    <span>Hindi</span>
                   </a>
                 </strong>
               </em>
@@ -41,10 +38,10 @@ const Rule = () => {
               <em>
                 <strong>
                   <a
-                    className="btn btn-secondary btn-sm"
+                    className="btn btn-primary btn-sm"
                     href="#english-rules-btns"
                     id="hindi-rules-btns">
-                    <span style={{ color: "#000000" }}>English</span>
+                    <span>English</span>
                   </a>
                 </strong>
               </em>
@@ -2169,10 +2166,10 @@ const Rule = () => {
               <em>
                 <strong>
                   <a
-                    className="btn btn-secondary"
+                    className="btn btn-primary btn-sm"
                     href="#hindi-rules-btns"
                     id="english-rules-btns">
-                    <span style={{ color: "#000000" }}>Hindi</span>
+                    <span>Hindi</span>
                   </a>
                 </strong>
               </em>
@@ -4240,12 +4237,13 @@ const Rule = () => {
             </tbody>
           </table>
         </div>
-        <div className="main_menu_btn" style={{ textAlign: "center" }}>
-          <a className="btn rules-btn" id="create_bets" href="/main/dashboard">
-            MAIN MENU
-          </a>
+        <div className="text-center mt-2">
+          <Link className="btn btn-primary" to="/main/dashboard">
+            Main Menu
+          </Link>
         </div>
       </div>
+      </ReportCard>
     </>
   );
 };

@@ -1,9 +1,42 @@
-import React, { Suspense, lazy } from "react";
+import React, { Suspense } from "react";
 import type { JSX, ReactElement } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import PageLayout from "./Common/PageLayout/PageLayout";
 import Loder from "./Common/Loder";
 import LedgerDetails from "./Pages/LedgerDetails/LedgerDetails";
+
+/**
+ * lazy() that recovers from stale chunks after a redeploy: if a chunk fails to
+ * load (old index.js referencing a hashed file that no longer exists), reload
+ * the page once to pick up the new build. A sessionStorage flag prevents loops.
+ */
+const RELOAD_KEY = "chunk-reload-attempted";
+const lazy = <T extends React.ComponentType<any>>(
+  factory: () => Promise<{ default: T }>
+) =>
+  React.lazy(async () => {
+    try {
+      const mod = await factory();
+      sessionStorage.removeItem(RELOAD_KEY);
+      return mod;
+    } catch (err) {
+      if (!sessionStorage.getItem(RELOAD_KEY)) {
+        sessionStorage.setItem(RELOAD_KEY, "1");
+        window.location.reload();
+        return new Promise<{ default: T }>(() => {}); // keep loader until reload
+      }
+      throw err;
+    }
+  });
+
+// Also handle Vite's preload failures (CSS/JS preloads of dependent chunks)
+window.addEventListener("vite:preloadError", (event) => {
+  if (!sessionStorage.getItem(RELOAD_KEY)) {
+    event.preventDefault();
+    sessionStorage.setItem(RELOAD_KEY, "1");
+    window.location.reload();
+  }
+});
 
 // Lazy imports
 const Login_New = lazy(() => import("./Pages/Login/Login_New"));

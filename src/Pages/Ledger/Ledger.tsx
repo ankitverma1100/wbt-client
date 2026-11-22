@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import moment from "moment";
 import {
   useGetBetListLedgerMutation,
   useGetLedgerDetailsMutation,
 } from "../../store/service/userServices/userServices";
-import { Link } from "react-router-dom";
-import moment from "moment";
-
+import ReportCard from "../../Common/uc/ReportCard";
+import UcModal from "../../Common/UcModal";
 import ModalsContent from "./ModalsContent";
-import { Modal } from "antd";
 
 const Ledger = () => {
   const [casinoDate, setCasinoDate] = useState("");
@@ -15,298 +15,151 @@ const Ledger = () => {
   const [open, setOpen] = useState(false);
   const [showMatchBet, setShowMatchBet] = useState(false);
   const [casinoDataShow, setCasinoDataShow] = useState(false);
-  const [trigger, { data: ledgerData }] = useGetLedgerDetailsMutation();
-  const [getCasinoLedger, { data: casinoLedger }] =
-    useGetBetListLedgerMutation();
+  const [trigger, { data: ledgerData, isLoading }] = useGetLedgerDetailsMutation();
+  const [getCasinoLedger, { data: casinoLedger }] = useGetBetListLedgerMutation();
 
   useEffect(() => {
     trigger({});
   }, []);
 
   const handleClose = () => setOpen(false);
-  const handleOpen = (
-    matchId: number | undefined,
-    name: string,
-    date: string,
-    wonBy: string
-  ) => {
+  const handleOpen = (matchId: number | undefined, name: string, date: string) => {
     setSportName(name);
     setCasinoDate(date);
     if (matchId !== 0) {
       setOpen(true);
-
       setCasinoDataShow(true);
-      getCasinoLedger({
-        date: moment(date, "DD.MM.YYYY").format("YYYY-MM-DD"),
-      });
+      getCasinoLedger({ date: moment(date, "DD.MM.YYYY").format("YYYY-MM-DD") });
     }
   };
+
+  const rows = ledgerData?.data || [];
+
+  const formatDate = (date: string) =>
+    moment(date, ["DD.MM.YYYY", "YYYY-MM-DD"]).format("DD-MM-YYYY");
+
+  const entryLink = (items: any) => {
+    const isCasinoLedger = items?.wonBy === "Ledger";
+    return {
+      to: isCasinoLedger ? "#" : `/main/ledgerDetails/${items?.matchId}`,
+      onClick: (event: React.MouseEvent) => {
+        if (!isCasinoLedger) return;
+        event.preventDefault();
+        handleOpen(items?.matchId, items?.remark, items?.date);
+      },
+    };
+  };
+
   return (
-    <div className="container">
-      <form name="BetPlayer" method="post" action="" wfd-id={1}>
-        <br />
+    <ReportCard title="My Ledger">
+      {/* Phones: one compact card per entry so amounts are never cut off. */}
+      <div className="ledger-cards d-md-none">
+        {isLoading ? (
+          <div className="ledger-card-empty">Loading...</div>
+        ) : rows.length ? (
+          rows.map((items: any, index: number) => {
+            const won = Number(items?.won) || 0;
+            const lost = Number(items?.lost) || 0;
+            const balance = Number(items?.balance) || 0;
+            return (
+              <Link key={index} className="ledger-card" {...entryLink(items)}>
+                <div className="ledger-card-main">
+                  <span className="ledger-card-title">{items?.remark}</span>
+                  <span className="ledger-card-meta">
+                    {formatDate(items?.date)}
+                    {items?.wonBy ? ` · ${items.wonBy}` : ""}
+                  </span>
+                </div>
+                <div className="ledger-card-amounts">
+                  <span className={won ? "text-success" : lost ? "text-danger" : ""}>
+                    {won ? `+${won}` : lost ? `-${lost}` : "0"}
+                  </span>
+                  <span
+                    className={`ledger-card-balance ${
+                      balance >= 0 ? "text-success" : "text-danger"
+                    }`}>
+                    {balance.toFixed(2)}
+                  </span>
+                </div>
+              </Link>
+            );
+          })
+        ) : (
+          <div className="ledger-card-empty">No records found</div>
+        )}
+      </div>
 
-        <div className="my-ledger-data-table">
-          <table width="100%" border={0} cellSpacing={0} cellPadding={0}>
-            <tbody>
+      <div className="table-responsive d-none d-md-block">
+        <table className="table table-bordered table-striped ledger-table mb-0">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th className="text-center">Won By</th>
+              <th className="text-end">Won</th>
+              <th className="text-end">Lost</th>
+              <th className="text-end">Hisab</th>
+            </tr>
+          </thead>
+          <tbody>
+            {isLoading ? (
               <tr>
-                <td valign="top" style={{ padding: 0 }}>
-                  <table
-                    className="ledger-data"
-                    width="100%"
-                    border={0}
-                    cellPadding={0}
-                    cellSpacing={0}>
-                    <tbody>
-                      <tr>
-                        <td
-                          align="left"
-                          valign="top"
-                          style={{ border: 0, padding: 0 }}>
-                          <table
-                            width="100%"
-                            border={0}
-                            cellSpacing={0}
-                            cellPadding={0}>
-                            <tbody>
-                              <tr>
-                                <td
-                                  height={30}
-                                  align="center"
-                                  className="TeamCombo"
-                                  style={{
-                                    backgroundColor: "var(--bg-color)",
-                                  }}>
-                                  <p
-                                    style={{
-                                      color: "#FFF",
-                                      fontSize: 13,
-                                      fontWeight: "bold",
-                                      marginBottom: 0,
-                                    }}>
-                                    {" "}
-                                    MY LEDGER
-                                  </p>
-                                </td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td
-                          align="left"
-                          valign="top"
-                          style={{ border: 0, padding: 0 }}>
-                          <table
-                            width="100%"
-                            border={0}
-                            cellPadding={2}
-                            cellSpacing={2}
-                            className="ledger-data"></table>
-                          <table
-                            width="100%"
-                            border={0}
-                            cellPadding={20}
-                            cellSpacing={2}>
-                            <tbody>
-                              <tr>
-                                <td
-                                  width="40%"
-                                  height={35}
-                                  align="center"
-                                  valign="middle"
-                                  className="font_text_white10px"
-                                  style={{
-                                    verticalAlign: "middle",
-                                    textAlign: "center",
-                                    paddingRight: 5,
-                                    color: "#fff",
-                                    backgroundColor: "#2A363B",
-                                  }}>
-                                  DESCRIPTION
-                                </td>
-                                <td
-                                  width="15%"
-                                  align="center"
-                                  valign="middle"
-                                  className="font_text_white10px"
-                                  style={{
-                                    verticalAlign: "middle",
-                                    textAlign: "center",
-                                    paddingRight: 5,
-                                    color: "#fff",
-                                    backgroundColor: "#2A363B",
-                                  }}>
-                                  WON BY
-                                </td>
-                                <td
-                                  width="15%"
-                                  align="center"
-                                  valign="middle"
-                                  className="font_text_white10px"
-                                  style={{
-                                    verticalAlign: "middle",
-                                    textAlign: "center",
-                                    color: "#fff",
-                                    backgroundColor: "#2A363B",
-                                  }}>
-                                  WON
-                                </td>
-                                <td
-                                  width="15%"
-                                  align="center"
-                                  valign="middle"
-                                  className="font_text_white10px"
-                                  style={{
-                                    verticalAlign: "middle",
-                                    textAlign: "center",
-                                    color: "#fff",
-                                    backgroundColor: "#2A363B",
-                                  }}>
-                                  LOST
-                                </td>
-                                <td
-                                  width="15%"
-                                  align="center"
-                                  valign="middle"
-                                  className="font_text_white10px"
-                                  style={{
-                                    verticalAlign: "middle",
-                                    textAlign: "center",
-                                    color: "#fff",
-                                    backgroundColor: "#2A363B",
-                                  }}>
-                                  HISAB
-                                </td>
-                              </tr>
-                              {ledgerData?.data?.map((items) => {
-                                return (
-                                  <tr>
-                                    <td
-                                      align="center"
-                                      valign="bottom"
-                                      style={{ backgroundColor: "#FFFFFF" }}>
-                                      <Link
-                                        onClick={() =>
-                                          items?.wonBy === "Ledger" &&
-                                          handleOpen(
-                                            items?.matchId,
-                                            items?.remark,
-                                            items?.date,
-                                            items?.wonBy
-                                          )
-                                        }
-                                        to={
-                                          items?.wonBy === "Ledger"
-                                            ? "#"
-                                            : `/main/ledgerDetails/${items?.matchId}`
-                                        }>
-                                        {" "}
-                                        {items?.remark}(
-                                        {moment(items?.date, [
-                                          "DD.MM.YYYY",
-                                          "YYYY-MM-DD",
-                                        ]).format("DD-MM-YYYY")}
-                                        )
-                                      </Link>
-                                    </td>
-                                    <td
-                                      align="center"
-                                      valign="bottom"
-                                      style={{ backgroundColor: "#FFFFFF" }}>
-                                      {items?.wonBy}
-                                    </td>
-                                    <td
-                                      align="center"
-                                      valign="bottom"
-                                      style={{ backgroundColor: "#FFFFFF" }}>
-                                      {items?.won}
-                                    </td>
-                                    <td
-                                      align="center"
-                                      valign="bottom"
-                                      style={{ backgroundColor: "#FFFFFF" }}>
-                                      {items?.lost}
-                                    </td>
-                                    <td
-                                      align="center"
-                                      valign="bottom"
-                                      style={{
-                                        backgroundColor: "#FFFFFF",
-                                        color:
-                                          items?.balance >= 0 ? "green" : "red",
-                                      }}>
-                                      {items?.balance?.toFixed(2)}
-                                    </td>
-                                  </tr>
-                                );
-                              })}
-                            </tbody>
-                          </table>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <td colSpan={5} className="text-center">
+                  Loading...
                 </td>
               </tr>
+            ) : rows.length ? (
+              rows.map((items: any, index: number) => {
+                return (
+                  <tr key={index}>
+                    <td>
+                      <Link {...entryLink(items)}>
+                        {items?.remark} ({formatDate(items?.date)})
+                      </Link>
+                    </td>
+                    <td className="text-center">{items?.wonBy}</td>
+                    <td className="text-end text-success">{items?.won}</td>
+                    <td className="text-end text-danger">{items?.lost}</td>
+                    <td
+                      className={`text-end fw-bold ${
+                        items?.balance >= 0 ? "text-success" : "text-danger"
+                      }`}>
+                      {items?.balance?.toFixed(2)}
+                    </td>
+                  </tr>
+                );
+              })
+            ) : (
               <tr>
-                <td
-                  align="center"
-                  valign="bottom"
-                  style={{ padding: 0, background: "#ffffff" }}
-                />
-              </tr>
-              <tr>
-                <td align="left" valign="top">
-                  &nbsp;
+                <td colSpan={5} className="text-center">
+                  No records found
                 </td>
               </tr>
-              <tr>
-                <td valign="top" />
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div className="menu mt-4 w-100" id="menu">
-          <ul className="nav" style={{ display: "block" }}>
-            <li className="back-main-menu">
-              <Link to="/main/dashboard">BACK TO MAIN MENU</Link>
-            </li>
-          </ul>
-        </div>
+            )}
+          </tbody>
+        </table>
+      </div>
 
-        <Modal
-          className="casino_leder_modal"
-          title={
-            <h5 id="exampleModalLabel" className="popupTitle">
-              {`Casino Bets Records ${moment(casinoDate, "DD.MM.YYYY").format(
-                "YYYY-MM-DD"
-              )}`}
-            </h5>
-          }
-          closable={{ "aria-label": "Custom Close Button" }}
-          open={open}
-          footer={null}
-          onCancel={() => {
-            if (showMatchBet) {
-              setShowMatchBet(false);
-            } else {
-              setOpen(false);
-            }
-          }}>
-          <ModalsContent
-            sportName={sportName}
-            handleClose={handleClose}
-            casinoData={casinoLedger?.data}
-            casinoDataShow={casinoDataShow}
-            casinoDate={casinoDate}
-            setShowMatchBet={setShowMatchBet}
-            showMatchBet={showMatchBet}
-          />
-        </Modal>
-      </form>
-    </div>
+      <UcModal
+        open={open}
+        title={`Casino Bets Records ${moment(casinoDate, "DD.MM.YYYY").format(
+          "YYYY-MM-DD"
+        )}`}
+        onClose={() => {
+          if (showMatchBet) setShowMatchBet(false);
+          else setOpen(false);
+        }}
+        size="lg">
+        <ModalsContent
+          sportName={sportName}
+          handleClose={handleClose}
+          casinoData={casinoLedger?.data}
+          casinoDataShow={casinoDataShow}
+          casinoDate={casinoDate}
+          setShowMatchBet={setShowMatchBet}
+          showMatchBet={showMatchBet}
+        />
+      </UcModal>
+    </ReportCard>
   );
 };
 

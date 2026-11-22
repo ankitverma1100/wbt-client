@@ -1,91 +1,10 @@
-.ant-drawer-body {
-  padding: 0 !important;
-}
-
-.gx-layout-sider-header {
-  background-color: rgba(0, 0, 0, 0.3);
-}
-
-.ant-drawer-content {
-  background: var(--bg-color) !important;
-  color: #fff;
-}
-
-.ant-menu-dark .ant-menu-sub,
-.ant-menu.ant-menu-dark,
-.ant-menu.ant-menu-dark .ant-menu-sub {
-  color: #fff !important;
-  background: var(--bg-color) !important;
-}
-
-.ant-menu {
-  box-sizing: border-box;
-  font-variant: tabular-nums;
-  line-height: 1.3;
-  font-feature-settings: "tnum", "tnum";
-  margin: 0;
-  padding: 0;
-  font-size: 14px;
-  line-height: 0;
-  text-align: left;
-  list-style: none;
-  list-style-position: initial;
-  list-style-image: initial;
-  list-style-type: none;
-  outline: none;
-  box-shadow: 0 3px 6px -4px rgba(0, 0, 0, 0.12),
-    0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
-  transition: background 0.3s, width 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
-}
-
-.ant-menu-item {
-  padding: 10px 0px;
-}
-
-.sidebar_modal {
-  transform: translateY(-100%);
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.4s ease-in-out;
-
-  &.show {
-    transform: translateY(0);
-    opacity: 1;
-    visibility: visible;
-  }
-}
-
-@keyframes slideDown {
-  from {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  to {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-}
-
-.sidebar_modal {
-  animation-duration: 0.4s;
-  animation-fill-mode: forwards;
-
-  &.show {
-    animation-name: slideDown;
+// Sidebar uses unicric's stylesheet (src/uc). ant-client specifics only.
+.left-sidebar {
+  .nav-link {
+    cursor: pointer;
   }
 
-  &.hide {
-    animation-name: slideUp;
+  .nav-link.active {
+    font-weight: 700;
   }
 }

@@ -1,6 +1,5 @@
 import type { FC } from "react";
 import { useState } from "react";
-import moment from "moment";
 import CasinoBetLedger from "./CasinoBetLedger";
 
 interface Props {
@@ -14,7 +13,6 @@ interface Props {
 const CasinoContent: FC<Props> = ({
   casinoData,
   handleClose,
-  casinoDate,
   setShowMatchBet,
   showMatchBet,
 }) => {
@@ -22,60 +20,50 @@ const CasinoContent: FC<Props> = ({
 
   const handleMatchBet = (name: string) => {
     setShowMatchBet(true);
-    let casinoBetList = casinoData?.dataAndBets?.reduce((acc, item) => {
-      if (item?.name === name) {
-        acc[item?.name] = item?.betList;
-      }
+    const casinoBetList = casinoData?.dataAndBets?.reduce((acc: any, item: any) => {
+      if (item?.name === name) acc[item?.name] = item?.betList;
       return acc;
     }, {});
-    setCasinoBetData(casinoBetList[name]);
+    setCasinoBetData(casinoBetList?.[name] || []);
   };
 
-  const handleBack = () => {
-    setShowMatchBet(false);
-  };
+  const totalWon = Number(casinoData?.totalWon || 0);
 
   return (
     <div>
-      <div className="modal-body">
-        <div className="ng-star-inserted">
-          {showMatchBet && <CasinoBetLedger ledgerData={casinoBetData} />}
-          {casinoData?.dataAndBets?.map((items: any) => {
-            return (
-              <div
-                className="popup-row"
-                style={{ cursor: "pointer", color: "#2560ad" }}
-                onClick={() => handleMatchBet(items?.name)}>
-                {items?.name}{" "}
-                <span style={{ color: items?.pnl > 0 ? "green" : "red" }}>
-                  {items?.pnl > 0 ? "WON coins" : "LOST coins"}
-                </span>
-                <span style={{ color: items?.pnl > 0 ? "green" : "red" }}>
-                  : {items?.pnl}
-                </span>
-              </div>
-            );
-          })}
-          <div className="popup-row">
-            Total Commission : {casinoData?.totalCommission || 0}
-          </div>
-          <div
-            className="popup-row"
-            style={{ color: casinoData?.totalWon >= 0 ? "green" : "red" }}>
-            {casinoData?.totalWon >= 0 ? "WON Coins" : "LOST Coins"} :{" "}
-            {casinoData?.totalWon}
-          </div>
-        </div>
+      {showMatchBet && <CasinoBetLedger ledgerData={casinoBetData} />}
 
-        <div className="popup_Btn">
-          <button
-            type="button"
-            className="popupBtn"
-            onClick={handleClose}
-            style={{ display: "block" }}>
-            Close
-          </button>
-        </div>
+      <table className="table table-bordered mb-2">
+        <tbody>
+          {casinoData?.dataAndBets?.map((items: any, index: number) => (
+            <tr
+              key={index}
+              className="pointer"
+              onClick={() => handleMatchBet(items?.name)}>
+              <td className="text-primary">{items?.name}</td>
+              <td
+                className={`text-end ${items?.pnl > 0 ? "text-success" : "text-danger"}`}>
+                {items?.pnl > 0 ? "WON coins" : "LOST coins"} : {items?.pnl}
+              </td>
+            </tr>
+          ))}
+          <tr>
+            <td>Total Commission</td>
+            <td className="text-end">{casinoData?.totalCommission || 0}</td>
+          </tr>
+          <tr>
+            <td>{totalWon >= 0 ? "WON Coins" : "LOST Coins"}</td>
+            <td className={`text-end fw-bold ${totalWon >= 0 ? "text-success" : "text-danger"}`}>
+              {casinoData?.totalWon}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div className="text-end">
+        <button type="button" className="btn btn-danger" onClick={handleClose}>
+          Close
+        </button>
       </div>
     </div>
   );

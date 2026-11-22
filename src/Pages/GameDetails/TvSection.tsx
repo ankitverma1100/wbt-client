@@ -7,9 +7,11 @@ import { useEffect, useState } from "react";
 interface Props {
   showFull: boolean;
   showTv: boolean;
+  onToggleFull: () => void;
+  onToggleTv: () => void;
 }
 
-const TvSection = ({ showFull, showTv }: Props) => {
+const TvSection = ({ showFull, showTv, onToggleFull, onToggleTv }: Props) => {
   const [loadingTv, setLoadingTv] = useState(false);
   const [tvUrl, setTvUrl] = useState<string>("");
   const { id } = useParams();
@@ -45,7 +47,7 @@ const TvSection = ({ showFull, showTv }: Props) => {
       if (result.status === 1 && typeof result.data === "string") {
         const match = result.data.match(/src=['"]([^'"]+)['"]/);
         const srcUrl = match ? match[1] : null;
-        setTvUrl(srcUrl);
+        setTvUrl(srcUrl ?? "");
       } else {
         console.error("Stream not found");
       }
@@ -62,59 +64,50 @@ const TvSection = ({ showFull, showTv }: Props) => {
 
   return (
     <>
-      {showTv && (
+      <div className="detail-media-toolbar">
+        <button
+          type="button"
+          className={`detail-media-toggle ${showFull ? "active" : ""}`.trim()}
+          onClick={onToggleFull}>
+          FS
+        </button>
+        <button
+          type="button"
+          className={`detail-media-toggle ${showTv ? "active" : ""}`.trim()}
+          onClick={onToggleTv}
+          title="Toggle TV">
+          <i className="fas fa-desktop" />
+        </button>
+      </div>
+
+      {showTv ? (
+        <div className="tv-score-container popout-video">
+          <div className="close-video" onClick={onToggleTv} />
+          {tvUrl ? (
+            <iframe
+              title="tv-live-match-container"
+              className="tv-iframe"
+              src={tvUrl}
+              allow="autoplay; fullscreen"
+            />
+          ) : (
+            <div className="tv-iframe-placeholder">
+              {loadingTv
+                ? "Loading live TV..."
+                : "Live TV is not available for this match right now."}
+            </div>
+          )}
+        </div>
+      ) : null}
+
+      <div className="score-frame-container">
         <iframe
-          width="100%"
-          // ref={ref}
-          className="tv-iframe"
-          title="tv-live-match-container"
-          height={"200px"}
-          style={{
-            marginBottom: "-9px",
-          }}
-          src={tvUrl}
+          title="score"
+          src={tvScoreData?.data?.scoreUrl}
+          id="score_fs"
+          className={showFull ? "fs_match_size_full" : "fs_match_size"}
         />
-        // <>
-        //   {loadingTv ? (
-        //     <p style={{ color: "#fff", textAlign: "center" }}>
-        //       Loading stream...
-        //     </p>
-        //   ) : tvUrl ? (
-        //     typeof tvUrl === "string" && tvUrl.includes("<iframe") ? (
-        //       // Response is iframe HTML
-        //       <div
-        //         dangerouslySetInnerHTML={{ __html: tvUrl }}
-        //         style={{ width: "100%", height: "100%" }}
-        //       />
-        //     ) : (
-        //       // Response is just a URL
-        //       <iframe
-        //         src={tvUrl}
-        //         title="TV Stream"
-        //         style={{
-        //           width: "100%",
-        //           height: "100%",
-        //           border: "none",
-        //         }}
-        //         allowFullScreen
-        //       />
-        //     )
-        //   ) : (
-        //     <p style={{ color: "#fff", textAlign: "center" }}>
-        //       No stream available
-        //     </p>
-        //   )}
-        // </>
-      )}
-      {/* {isAntPro ? (
-        <Score showFull={showFull} />
-      ) : ( */}
-      <iframe
-        src={tvScoreData?.data?.scoreUrl}
-        id="score_fs"
-        className={showFull ? "fs_match_size_full" : "fs_match_size"}
-      />
-      {/* )} */}
+      </div>
     </>
   );
 };

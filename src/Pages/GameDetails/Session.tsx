@@ -3,7 +3,8 @@ import {
   useGetActiveSessionDataQuery,
   useGetFancyBookMutation,
 } from "../../store/service/userServices/userServices";
-import { Modal } from "antd";
+import UcModal from "../../Common/UcModal";
+import { OddCell } from "./MarketPrimitives";
 import { useState } from "react";
 
 interface Fancy2 {
@@ -64,124 +65,57 @@ const Session = ({
     setIsModalOpen(!isModalOpen);
   };
 
-  return (
-    <div className="overflow-responsive">
-      <table
-        width="100%"
-        cellSpacing={2}
-        cellPadding={2}
-        border={0}
-        className="table bg-white mb-0">
-        <tbody id="session_data" style={{ position: "relative" }}>
-          <tr s>
-            <th
-              className="FontTextWhite10px border"
-              width="50%"
-              style={{
-                color: "#fff ",
-                fontSize: "13px ",
-                background: "var(--bg-color)",
-              }}
-              height={25}
-              align="center">
-              SESSION{" "}
-              <a href="#">
-                <svg
-                  className="svg-inline--fa fa-info-circle fa-w-16 text-white"
-                  style={{ float: "right" }}
-                  aria-hidden="true"
-                  data-prefix="fa"
-                  data-icon="info-circle"
-                  role="img"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 512 512"
-                  data-fa-i2svg="">
-                  <path
-                    fill="currentColor"
-                    d="M256 8C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm0 110c23.196 0 42 18.804 42 42s-18.804 42-42 42-42-18.804-42-42 18.804-42 42-42zm56 254c0 6.627-5.373 12-12 12h-88c-6.627 0-12-5.373-12-12v-24c0-6.627 5.373-12 12-12h12v-64h-12c-6.627 0-12-5.373-12-12v-24c0-6.627 5.373-12 12-12h64c6.627 0 12 5.373 12 12v100h12c6.627 0 12 5.373 12 12v24z"
-                  />
-                </svg>
-              </a>
-            </th>
-            <th
-              className="FontTextWhite10px border"
-              style={{
-                color: "#fff ",
-                fontSize: "13px ",
-                background: "var(--bg-color)",
-              }}
-              align="center">
-              NOT
-            </th>
-            <th
-              className="FontTextWhite10px border"
-              style={{
-                color: "#fff ",
-                fontSize: "13px ",
-                background: "var(--bg-color)",
-              }}
-              align="center">
-              YES{" "}
-            </th>
-          </tr>
+  const rows = [...(oddsData || [])].sort(
+    (a, b) => Number(a.srno) - Number(b.srno)
+  );
 
-          {[...(oddsData || [])]
-            ?.sort((a, b) => Number(a.srno) - Number(b.srno))
-            ?.map((session, index) => {
+  return (
+    <>
+      {rows.length ? (
+        <div className="game-market market-6 ant-fancy-market">
+          <div className="market-title">
+            <span>Session</span>
+          </div>
+          <div className="market-header">
+            <div className="market-nation-detail" />
+            <div className="market-odd-box lay">
+              <b>NOT</b>
+            </div>
+            <div className="market-odd-box back">
+              <b>YES</b>
+            </div>
+            <div className="fancy-min-max-box" />
+          </div>
+          <div className="market-body">
+            {rows.map((session, index) => {
               const minMaxData = minMax?.find(
                 (item: any) => item?.fancyid === session?.sid
               );
+              const status = session?.gstatus || "";
+              const suspended = status.toLowerCase() === "suspended";
+              const ballRunning = !suspended && status.includes("Ball");
+              const blocked = suspended || ballRunning;
+
               return (
-                <tr
-                  className={
-                    session?.gstatus.toLowerCase() === "suspended"
-                      ? "suspen"
-                      : session?.gstatus.includes("Ball")
-                      ? "ballr"
-                      : ""
-                  }
-                  key={index}
-                  style={{
-                    position: "relative",
-                    height: "45px",
-                    padding: "0px 12px",
-                  }}>
-                  <td
-                    className="FontTextWhite10px border"
-                    style={{ color: "#000", fontSize: "13px" }}
-                    align="left">
-                    <div className="main_session_name">
-                      <span className="">
-                        <span className="text_font_changes">
-                          {session.nation}
-                        </span>
-                        <p className="size_class">
-                          Session Limit: {minMaxData?.maxbet}
-                        </p>
-                      </span>
+                <div key={index} className="fancy-market">
+                  <div
+                    className={`market-row ${blocked ? "suspended-row" : ""}`.trim()}
+                    data-title={blocked ? status : ""}>
+                    <div className="market-nation-detail">
+                      <span className="market-nation-name">{session.nation}</span>
                       <button
                         type="button"
-                        className="fancy_book_btn"
+                        className="btn btn-sm fancy-book-btn"
                         onClick={() => handleShowFancyBook(session?.sid)}>
                         Book
                       </button>
                     </div>
-                  </td>
-
-                  <td
-                    className={`FontTextWhite10px border `}
-                    align="center"
-                    style={{
-                      verticalAlign: "middle",
-                      background: "#FFF",
-                      color: "#e02131 ",
-                      fontWeight: 600,
-                      fontSize: "16px",
-                      cursor: "pointer",
-                      position: "relative",
-                    }}
-                    onClick={() => {
-                      if (session?.gstatus.toLowerCase() !== "suspended") {
+                    <OddCell
+                      className="market-odd-box lay"
+                      odd={blocked ? undefined : session.l1}
+                      volume={session.ls1}
+                      onClick={() => {
+                        if (suspended) return;
                         handleBetData(
                           true,
                           false,
@@ -195,24 +129,14 @@ const Session = ({
                           new Date()
                         );
                         focusAmountInput();
-                      }
-                    }}>
-                    <div>{session.l1}</div>
-                    <div style={{ fontSize: "10px" }}>{session.ls1}</div>
-                  </td>
-                  <td
-                    className="FontTextWhite10px border"
-                    style={{
-                      verticalAlign: "middle",
-                      backgroundColor: "#FFF",
-                      fontWeight: 600,
-                      color: "#3920ce ",
-                      fontSize: "16px",
-                      cursor: "pointer",
-                      position: "relative",
-                    }}
-                    onClick={() => {
-                      if (session?.gstatus.toLowerCase() !== "suspended") {
+                      }}
+                    />
+                    <OddCell
+                      className="market-odd-box back"
+                      odd={blocked ? undefined : session.b1}
+                      volume={session.bs1}
+                      onClick={() => {
+                        if (suspended) return;
                         handleBetData(
                           true,
                           true,
@@ -226,102 +150,61 @@ const Session = ({
                           new Date()
                         );
                         focusAmountInput();
-                      }
-                    }}
-                    align="center">
-                    <div>{session.b1}</div>
-                    <div style={{ fontSize: "10px" }}>{session.bs1}</div>
-                  </td>
-                  {/* </>
-                )} */}
-                </tr>
+                      }}
+                    />
+                    <div className="fancy-min-max-box">
+                      <div className="fancy-min-max">
+                        <span className="w-100 d-block">Max:</span>
+                        <span className="w-100 d-block">
+                          {minMaxData?.maxbet ?? "-"}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               );
             })}
-        </tbody>
-      </table>
-      <Modal
-        title="Fancy Book"
-        closable={{ "aria-label": "Custom Close Button" }}
-        open={isModalOpen}
-        onOk={handleOk}
-        footer={null}
-        onCancel={handleOk}>
-        <div className="mian_fancy_book_ui">
-          <table
-            width="100%"
-            cellSpacing={2}
-            cellPadding={2}
-            border={0}
-            className="table bg-white mb-0">
-            <thead>
-              {" "}
-              <tr>
-                <td
-                  className="FontTextWhite10px border"
-                  style={{
-                    color: "#fff ",
-                    fontSize: "13px ",
-                    background: "var(--bg-color)",
-                  }}
-                  align="center">
-                  Run
-                </td>
-                <td
-                  className="FontTextWhite10px border"
-                  style={{
-                    color: "#fff ",
-                    fontSize: "13px ",
-                    background: "var(--bg-color)",
-                  }}
-                  align="center">
-                  PNL
-                </td>
-              </tr>
-            </thead>
-            <tbody className="session_data">
-              {data && data?.data?.length > 0 ? (
-                data?.data?.map((item) => {
-                  return (
-                    <tr style={{ position: "relative" }}>
-                      <td
-                        className="FontTextWhite10px border"
-                        style={{ color: "#000", fontSize: "13px" }}
-                        align="center">
-                        {item?.odds}
-                      </td>
+          </div>
+        </div>
+      ) : null}
 
-                      <td
-                        className={`FontTextWhite10px border`}
-                        align="center"
-                        style={{
-                          verticalAlign: "middle",
-                          background: "#FFF",
-                          color: item?.pnl > 0 ? "#007bff" : "#e02131 ",
-                          fontWeight: 600,
-                          fontSize: "16px",
-                          cursor: "pointer",
-                          position: "relative",
-                        }}>
-                        {item?.pnl}
-                      </td>
-                    </tr>
-                  );
-                })
-              ) : (
-                <tr>
+      <UcModal
+        open={isModalOpen}
+        title="Fancy Book"
+        onClose={handleOk}
+        className="session-book-modal"
+        size="sm">
+        <table className="table table-bordered mb-0 session-book-table">
+          <thead>
+            <tr>
+              <th className="text-center">Run</th>
+              <th className="text-center">P&amp;L</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data && data?.data?.length > 0 ? (
+              data.data.map((item: any, index: number) => (
+                <tr key={index}>
+                  <td className="text-center">{item?.odds}</td>
                   <td
-                    align="center"
-                    style={{ color: "#000", fontSize: "13px" }}
-                    colSpan={2}>
-                    No Data Found!
+                    className={`text-center fw-bold ${
+                      item?.pnl > 0 ? "text-success" : "text-danger"
+                    }`}>
+                    {item?.pnl}
                   </td>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </Modal>
-    </div>
+              ))
+            ) : (
+              <tr>
+                <td className="text-center" colSpan={2}>
+                  No Data Found!
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </UcModal>
+    </>
   );
 };
 

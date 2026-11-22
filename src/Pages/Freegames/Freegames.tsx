@@ -1,30 +1,33 @@
-import React from "react";
+import { useState } from "react";
 
 const Freegames = () => {
-  const [showGame, setShowGame] = React.useState(false);
+  const [showGame, setShowGame] = useState(false);
+
   return (
-    <>
-      <div className="d-flex align-items-center">
-        <img
-          onClick={() => setShowGame(!showGame)}
-          src="/img/demopic.jpg"
-          alt="demo"
-          className="w-100"
-        />
+    <div className="center-container">
+      <div className="game-header">
+        <span>Free Games</span>
       </div>
-      {showGame && (
-        <div className="d-flex align-items-center">
-          <iframe
-            id="gameIframe"
-            src="https://doodlecricket.github.io/#/"
-            style={{
-              width: "100%",
-              height: "300px",
-              display: "block",
-            }}></iframe>
+      <div className="casino-list">
+        <div
+          className="casino-list-item free-game-card"
+          onClick={() => setShowGame((prev) => !prev)}>
+          <div
+            className="casino-list-item-banner"
+            style={{ backgroundImage: 'url("/img/demopic.jpg")' }}
+          />
+          <div className="casino-list-name">Doodle Cricket</div>
         </div>
-      )}
-    </>
+      </div>
+      {showGame ? (
+        <iframe
+          id="gameIframe"
+          title="Doodle Cricket"
+          src="https://doodlecricket.github.io/#/"
+          className="free-game-frame"
+        />
+      ) : null}
+    </div>
   );
 };
 

@@ -1,903 +1,153 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
+import type { ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useGetLedgerBetDetailsMutation } from "../../store/service/userServices/userServices";
 import moment from "moment";
+import { useGetLedgerBetDetailsMutation } from "../../store/service/userServices/userServices";
+import ReportCard from "../../Common/uc/ReportCard";
+
+const pnlClass = (value: number) => (value >= 0 ? "text-success" : "text-danger");
+
+const BetTable = ({
+  title,
+  headers,
+  children,
+  empty,
+}: {
+  title: string;
+  headers: string[];
+  children: ReactNode;
+  empty: boolean;
+}) => (
+  <div className="mb-3 report-section">
+    <div className="matched-bet-title">{title}</div>
+    <div className="table-responsive">
+      <table className="table table-bordered table-striped mb-0">
+        <thead>
+          <tr>
+            {headers.map((header) => (
+              <th key={header} className="text-center">
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {empty ? (
+            <tr>
+              <td colSpan={headers.length} className="text-center">
+                No bets
+              </td>
+            </tr>
+          ) : (
+            children
+          )}
+        </tbody>
+      </table>
+    </div>
+  </div>
+);
 
 const LedgerDetails = () => {
   const { id } = useParams();
-  const [betTrigger, { data: ledgerBetData }] =
-    useGetLedgerBetDetailsMutation();
+  const [betTrigger, { data: ledgerBetData }] = useGetLedgerBetDetailsMutation();
 
   useEffect(() => {
-    betTrigger({
-      matchId: Number(id) || 0,
-    });
+    betTrigger({ matchId: Number(id) || 0 });
   }, [id]);
 
-  const matchWon = ledgerBetData?.data?.matchWon;
-  const fancyWon = ledgerBetData?.data?.sessionWon;
-  const totalCommission = ledgerBetData?.data?.totalCommission;
-  const totalWon = ledgerBetData?.data?.totalWon;
-  const tossWon = ledgerBetData?.data?.tossWon;
+  const details = ledgerBetData?.data;
+  const matchBets = details?.matchBets ?? [];
+  const tossBets = details?.tossBets ?? [];
+  const sessionBets = details?.sessionBets ?? [];
+
+  const summary = [
+    { label: "Match Plus Minus", value: details?.matchWon },
+    { label: "Toss Plus Minus", value: details?.tossWon },
+    { label: "Fancy Plus Minus", value: details?.sessionWon },
+    { label: "Total Commission", value: details?.totalCommission },
+    { label: "Net Plus Minus", value: details?.totalWon },
+  ];
+
   return (
-    <>
-      <div className="container ">
-        <form name="BetPlayer">
-          <br />
+    <ReportCard
+      title="Ledger Details"
+      actions={
+        <Link to="/main/ledger" className="btn btn-sm btn-outline-light report-back-btn">
+          <i className="fas fa-arrow-left me-1" />
+          Back
+        </Link>
+      }>
+      <BetTable
+        title="Match Bets"
+        headers={["Team Name", "Rate", "Amount", "Mode", "Won By", "P&L"]}
+        empty={!matchBets.length}>
+        {matchBets.map((items: any, index: number) => (
+          <tr key={index}>
+            <td className="text-center">{items?.selectionName}</td>
+            <td className="text-center">{Number(items?.rate * 100)?.toFixed(2)}</td>
+            <td className="text-center">{items?.amount}</td>
+            <td className="text-center">{items?.mode}</td>
+            <td className="text-center">{details?.wonBy}</td>
+            <td className={`text-center ${pnlClass(items?.netPnl)}`}>
+              {items?.netPnl?.toFixed(2)}
+            </td>
+          </tr>
+        ))}
+      </BetTable>
 
-          <div className="my-ledger-data-table">
-            <table width="100%" border={0} cellSpacing={0} cellPadding={0}>
-              <tbody>
-                <tr>
-                  <td valign="top" style={{ padding: 0 }}>
-                    <table
-                      className="ledger-data"
-                      width="100%"
-                      border={0}
-                      cellPadding={0}
-                      cellSpacing={0}>
-                      <tbody>
-                        <tr>
-                          <td
-                            align="left"
-                            valign="top"
-                            style={{ border: 0, padding: 0 }}>
-                            <table
-                              width="100%"
-                              border={0}
-                              cellSpacing={0}
-                              cellPadding={0}>
-                              <tbody>
-                                <tr>
-                                  <td
-                                    height={30}
-                                    align="center"
-                                    className="TeamCombo"
-                                    style={{
-                                      backgroundColor: "var(--bg-color)",
-                                    }}>
-                                    <p
-                                      style={{
-                                        color: "#FFF",
-                                        fontSize: 13,
-                                        fontWeight: "bold",
-                                        marginBottom: 0,
-                                      }}>
-                                      Match Bets
-                                    </p>
-                                  </td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td
-                            align="left"
-                            valign="top"
-                            style={{ border: 0, padding: 0 }}>
-                            <table
-                              width="100%"
-                              border={0}
-                              cellPadding={2}
-                              cellSpacing={2}
-                              className="ledger-data"></table>
-                            <table
-                              width="100%"
-                              border={0}
-                              cellPadding={20}
-                              cellSpacing={2}>
-                              <tbody>
-                                <tr>
-                                  <td
-                                    width="25%"
-                                    height={35}
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      paddingRight: 5,
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    Team Name
-                                  </td>
+      <BetTable
+        title="Toss Bets"
+        headers={["Team Name", "Rate", "Amount", "Mode", "Won By", "P&L"]}
+        empty={!tossBets.length}>
+        {tossBets.map((items: any, index: number) => (
+          <tr key={index}>
+            <td className="text-center">{items?.selectionName}</td>
+            <td className="text-center">{items?.rate}</td>
+            <td className="text-center">{items?.amount}</td>
+            <td className="text-center">{items?.mode}</td>
+            <td className="text-center">{details?.wonBy}</td>
+            <td className={`text-center ${pnlClass(items?.netPnl)}`}>
+              {items?.netPnl?.toFixed(2)}
+            </td>
+          </tr>
+        ))}
+      </BetTable>
 
-                                  <td
-                                    width="15%"
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    Rate
-                                  </td>
-                                  <td
-                                    width="15%"
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    Amount
-                                  </td>
-                                  <td
-                                    width="15%"
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    Mode
-                                  </td>
-                                  <td
-                                    width="15%"
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      paddingRight: 5,
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    Won By
-                                  </td>
-                                  <td
-                                    width="15%"
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    P&L
-                                  </td>
-                                </tr>
-                                {ledgerBetData?.data?.matchBets?.map(
-                                  (items) => {
-                                    const totalPnl =
-                                      (items?.pnl1 || 0) +
-                                      (items?.pnl2 || 0) +
-                                      (items?.pnl3 || 0);
-                                    return (
-                                      <tr>
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                          }}>
-                                          {items?.selectionName}
-                                        </td>
+      <BetTable
+        title="Fancy Bets"
+        headers={["Runner", "Date", "Rate", "Run", "Amount", "Mode", "Result", "P&L"]}
+        empty={!sessionBets.length}>
+        {sessionBets.map((items: any, index: number) => (
+          <tr key={index}>
+            <td className="text-center">{items?.selectionName}</td>
+            <td className="text-center text-nowrap">{moment().format("DD-MM-YYYY")}</td>
+            <td className="text-center">{items?.rate}</td>
+            <td className="text-center">{items?.run}</td>
+            <td className="text-center">{items?.amount}</td>
+            <td className="text-center">{items?.mode}</td>
+            <td className="text-center">{items?.declared}</td>
+            <td className={`text-center ${pnlClass(items?.netPnl)}`}>{items?.netPnl}</td>
+          </tr>
+        ))}
+      </BetTable>
 
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                          }}>
-                                          {Number(items?.rate * 100)?.toFixed(
-                                            2
-                                          )}
-                                        </td>
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                          }}>
-                                          {items?.amount}
-                                        </td>
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                          }}>
-                                          {items?.mode}
-                                        </td>
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                          }}>
-                                          {ledgerBetData?.data?.wonBy}
-                                        </td>
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                            color:
-                                              items?.netPnl >= 0
-                                                ? "green"
-                                                : "red",
-                                          }}>
-                                          {items?.netPnl?.toFixed(2)}
-                                        </td>
-                                      </tr>
-                                    );
-                                  }
-                                )}
-                              </tbody>
-                            </table>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </td>
-                </tr>
-                <tr>
-                  <td
-                    align="center"
-                    valign="middle"
-                    style={{ padding: 0, background: "#ffffff" }}
-                  />
-                </tr>
-                <tr>
-                  <td align="left" valign="top">
-                    &nbsp;
-                  </td>
-                </tr>
-                <tr>
-                  <td valign="top" />
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <br />
-          <div className="my-ledger-data-table">
-            <div className="page_head" style={{ marginBottom: "1px" }}>
-              <h6 style={{ fontWeight: "bold", fontSize: 13 }}>Toss Bets</h6>
+      <div className="ledger-summary">
+        {summary.map((item) => {
+          const value = Number(item.value || 0);
+          const tone = value > 0 ? "text-success" : value < 0 ? "text-danger" : "";
+          return (
+            <div key={item.label} className="ledger-summary-item">
+              <div className="ledger-summary-label">{item.label}</div>
+              <div className={`ledger-summary-value ${tone}`}>
+                {value === 0
+                  ? "0/- Coins."
+                  : `You ${value > 0 ? "Won" : "Lost"} ${Math.abs(value)}/- Coins.`}
+              </div>
             </div>
-
-            <table
-              className="ledger-data"
-              width="100%"
-              border={0}
-              cellPadding={20}
-              cellSpacing={2}>
-              <tbody>
-                <tr
-                  style={{
-                    verticalAlign: "middle",
-                    textAlign: "center",
-                    paddingRight: 5,
-                    color: "#fff",
-                    backgroundColor: "#2A363B",
-                  }}>
-                  <td
-                    width="25%"
-                    height={35}
-                    align="center"
-                    valign="middle"
-                    className="font_text_white10px">
-                    Team Name
-                  </td>
-
-                  <td
-                    width="15%"
-                    align="center"
-                    valign="middle"
-                    className="font_text_white10px">
-                    Rate
-                  </td>
-                  <td
-                    width="15%"
-                    align="center"
-                    valign="middle"
-                    className="font_text_white10px">
-                    Amount
-                  </td>
-                  <td
-                    width="15%"
-                    align="center"
-                    valign="middle"
-                    className="font_text_white10px">
-                    Mode
-                  </td>
-                  <td
-                    width="15%"
-                    align="center"
-                    valign="middle"
-                    className="font_text_white10px">
-                    Won By
-                  </td>
-                  <td
-                    width="15%"
-                    align="center"
-                    valign="middle"
-                    className="font_text_white10px">
-                    P&L
-                  </td>
-                </tr>
-                {ledgerBetData?.data?.tossBets?.map((items) => {
-                  const totalPnl =
-                    (items?.pnl1 || 0) +
-                    (items?.pnl2 || 0) +
-                    (items?.pnl3 || 0);
-                  return (
-                    <tr
-                      style={{
-                        backgroundColor: "#FFFFFF",
-                      }}>
-                      <td align="center" valign="middle">
-                        {items?.selectionName}
-                      </td>
-
-                      <td align="center" valign="middle">
-                        {items?.rate}
-                      </td>
-                      <td align="center" valign="middle">
-                        {items?.amount}
-                      </td>
-                      <td align="center" valign="middle">
-                        {items?.mode}
-                      </td>
-                      <td align="center" valign="middle">
-                        {ledgerBetData?.data?.wonBy}
-                      </td>
-                      <td align="center" valign="middle">
-                        {items?.netPnl?.toFixed(2)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="my-ledger-data-table" style={{ overflow: "scroll" }}>
-            <table width="100%" border={0} cellSpacing={0} cellPadding={0}>
-              <tbody>
-                <tr>
-                  <td valign="top" style={{ padding: 0 }}>
-                    <table
-                      className="ledger-data"
-                      width="100%"
-                      border={0}
-                      cellPadding={0}
-                      cellSpacing={0}>
-                      <tbody>
-                        <tr>
-                          <td
-                            align="left"
-                            valign="top"
-                            style={{ border: 0, padding: 0 }}>
-                            <table
-                              width="100%"
-                              border={0}
-                              cellSpacing={0}
-                              cellPadding={0}>
-                              <tbody>
-                                <tr>
-                                  <td
-                                    height={30}
-                                    align="center"
-                                    className="TeamCombo"
-                                    style={{
-                                      backgroundColor: "var(--bg-color)",
-                                    }}>
-                                    <p
-                                      style={{
-                                        color: "#FFF",
-                                        fontSize: 13,
-                                        fontWeight: "bold",
-                                        marginBottom: 0,
-                                      }}>
-                                      Fancy Bets
-                                    </p>
-                                  </td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td
-                            align="left"
-                            valign="top"
-                            style={{ border: 0, padding: 0 }}>
-                            <table
-                              width="100%"
-                              border={0}
-                              cellPadding={20}
-                              cellSpacing={2}>
-                              <tbody>
-                                <tr>
-                                  <td
-                                    width="15%"
-                                    height={35}
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      paddingRight: 5,
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    Runner
-                                  </td>
-                                  <td
-                                    width="15%"
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      paddingRight: 5,
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    Date
-                                  </td>
-                                  <td
-                                    width="15%"
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    Rate
-                                  </td>
-                                  <td
-                                    width="15%"
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    Run
-                                  </td>
-
-                                  <td
-                                    width="15%"
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    Amount
-                                  </td>
-                                  <td
-                                    width="15%"
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    Mode
-                                  </td>
-                                  <td
-                                    width="15%"
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    Result
-                                  </td>
-                                  <td
-                                    width="15%"
-                                    align="center"
-                                    valign="middle"
-                                    className="font_text_white10px"
-                                    style={{
-                                      verticalAlign: "middle",
-                                      textAlign: "center",
-                                      color: "#fff",
-                                      backgroundColor: "#2A363B",
-                                    }}>
-                                    P&L
-                                  </td>
-                                </tr>
-                                {ledgerBetData?.data?.sessionBets?.map(
-                                  (items) => {
-                                    return (
-                                      <tr>
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                          }}>
-                                          {items?.selectionName}
-                                        </td>
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                          }}>
-                                          {moment().format("DD-MM-YYYY")}
-                                        </td>
-
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                          }}>
-                                          {items?.rate}
-                                        </td>
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                          }}>
-                                          {items?.run}
-                                        </td>
-
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                          }}>
-                                          {items?.amount}
-                                        </td>
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                          }}>
-                                          {items?.mode}
-                                        </td>
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                          }}>
-                                          {items?.declared}
-                                        </td>
-                                        <td
-                                          align="center"
-                                          valign="middle"
-                                          style={{
-                                            backgroundColor: "#FFFFFF",
-                                            color:
-                                              items?.netPnl >= 0
-                                                ? "green"
-                                                : "red",
-                                          }}>
-                                          {items?.netPnl}
-                                        </td>
-                                      </tr>
-                                    );
-                                  }
-                                )}
-                              </tbody>
-                            </table>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </td>
-                </tr>
-                <tr>
-                  <td
-                    align="center"
-                    valign="middle"
-                    style={{ padding: 0, background: "#ffffff" }}
-                  />
-                </tr>
-                <tr>
-                  <td align="left" valign="top">
-                    &nbsp;
-                  </td>
-                </tr>
-                <tr>
-                  <td valign="top" />
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div className="p-122">
-            <div className="my-ledger-data-table">
-              <table width="100%" border={0} cellSpacing={0} cellPadding={0}>
-                <tbody>
-                  <tr>
-                    <td
-                      height={30}
-                      align="center"
-                      className="TeamCombo"
-                      style={{
-                        backgroundColor: "var(--bg-color)",
-                      }}>
-                      <p
-                        style={{
-                          color: "#FFF",
-                          fontSize: 13,
-                          fontWeight: "bold",
-                          marginBottom: 0,
-                        }}>
-                        Match Plus Minus
-                      </p>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td
-                      height={30}
-                      align="center"
-                      className="TeamCombo"
-                      style={{
-                        backgroundColor: "#fff",
-                      }}>
-                      <p
-                        style={{
-                          fontSize: 14,
-                          fontWeight: "bold",
-                          marginBottom: 0,
-                          color: matchWon && matchWon > 0 ? "green" : "red",
-                        }}>
-                        You {matchWon && matchWon > 0 ? "Won" : "Lost"}{" "}
-                        {matchWon}
-                        /- Coins.
-                      </p>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div className="my-ledger-data-table">
-              <table width="100%" border={0} cellSpacing={0} cellPadding={0}>
-                <tbody>
-                  <tr>
-                    <td
-                      height={30}
-                      align="center"
-                      className="TeamCombo"
-                      style={{
-                        backgroundColor: "#2A363B",
-                      }}>
-                      <p
-                        style={{
-                          color: "#FFF",
-                          fontSize: 13,
-                          fontWeight: "bold",
-                          marginBottom: 0,
-                        }}>
-                        Toss Plus Minus
-                      </p>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td
-                      height={30}
-                      align="center"
-                      className="TeamCombo"
-                      style={{
-                        backgroundColor: "#fff",
-                      }}>
-                      <p
-                        style={{
-                          fontSize: 14,
-                          fontWeight: "bold",
-                          marginBottom: 0,
-                          color: tossWon && tossWon > 0 ? "green" : "red",
-                        }}>
-                        You {tossWon && tossWon > 0 ? "Won" : "Lost"} {tossWon}
-                        /- Coins.
-                      </p>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div className="my-ledger-data-table">
-              <table width="100%" border={0} cellSpacing={0} cellPadding={0}>
-                <tbody>
-                  <tr>
-                    <td
-                      height={30}
-                      align="center"
-                      className="TeamCombo"
-                      style={{
-                        backgroundColor: "var(--bg-color)",
-                      }}>
-                      <p
-                        style={{
-                          color: "#FFF",
-                          fontSize: 13,
-                          fontWeight: "bold",
-                          marginBottom: 0,
-                        }}>
-                        Fancy Plus Minus
-                      </p>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td
-                      height={30}
-                      align="center"
-                      className="TeamCombo"
-                      style={{
-                        backgroundColor: "#fff",
-                      }}>
-                      <p
-                        style={{
-                          fontSize: 13,
-                          fontWeight: "bold",
-                          marginBottom: 0,
-                        }}>
-                        <p
-                          style={{
-                            fontSize: 14,
-                            fontWeight: "bold",
-                            marginBottom: 0,
-                            color: fancyWon && fancyWon > 0 ? "green" : "red",
-                          }}>
-                          You {fancyWon && fancyWon > 0 ? "Won" : "Lost"}{" "}
-                          {fancyWon}
-                          /- Coins.
-                        </p>
-                      </p>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div className="my-ledger-data-table">
-              <table width="100%" border={0} cellSpacing={0} cellPadding={0}>
-                <tbody>
-                  <tr>
-                    <td
-                      height={30}
-                      align="center"
-                      className="TeamCombo"
-                      style={{
-                        backgroundColor: "var(--bg-color)",
-                      }}>
-                      <p
-                        style={{
-                          color: "#FFF",
-                          fontSize: 13,
-                          fontWeight: "bold",
-                          marginBottom: 0,
-                        }}>
-                        Total Commission
-                      </p>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td
-                      height={30}
-                      align="center"
-                      className="TeamCombo"
-                      style={{
-                        backgroundColor: "#fff",
-                      }}>
-                      <p
-                        style={{
-                          fontSize: 14,
-                          fontWeight: "bold",
-                          marginBottom: 0,
-                          color:
-                            totalCommission && totalCommission > 0
-                              ? "green"
-                              : "red",
-                        }}>
-                        You{" "}
-                        {totalCommission && totalCommission > 0
-                          ? "Won"
-                          : "Lost"}{" "}
-                        {totalCommission}
-                        /- Coins.
-                      </p>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div className="my-ledger-data-table">
-              <table width="100%" border={0} cellSpacing={0} cellPadding={0}>
-                <tbody>
-                  <tr>
-                    <td
-                      height={30}
-                      align="center"
-                      className="TeamCombo"
-                      style={{
-                        backgroundColor: "var(--bg-color)",
-                      }}>
-                      <p
-                        style={{
-                          color: "#FFF",
-                          fontSize: 13,
-                          fontWeight: "bold",
-                          marginBottom: 0,
-                        }}>
-                        Net Plus Minus
-                      </p>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td
-                      height={30}
-                      align="center"
-                      className="TeamCombo"
-                      style={{
-                        backgroundColor: "#fff",
-                      }}>
-                      <p
-                        style={{
-                          fontSize: 14,
-                          fontWeight: "bold",
-                          marginBottom: 0,
-                          color: totalWon && totalWon > 0 ? "green" : "red",
-                        }}>
-                        You {totalWon && totalWon > 0 ? "Won" : "Lost"}{" "}
-                        {totalWon}
-                        /- Coins.
-                      </p>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div
-            className="menu mt-4 w-100"
-            id="menu"
-            style={{
-              marginBottom: "20px",
-            }}>
-            <ul className="nav" style={{ display: "block" }}>
-              <li className="back-main-menu">
-                <Link to="/main/ledger">BACK TO MAIN MENU</Link>
-              </li>
-            </ul>
-          </div>
-        </form>
+          );
+        })}
       </div>
-    </>
+    </ReportCard>
   );
 };
 

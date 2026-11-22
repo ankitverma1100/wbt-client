@@ -1,0 +1,644 @@
+.tv-iframe {
+  border: 0;
+  display: block;
+  height: 400px;
+  margin-bottom: -9px;
+  width: 100%;
+}
+.tv-score-container {
+  overflow: hidden;
+}
+.popout-video {
+  position: relative;
+  width: 100%;
+}
+.popout-video iframe {
+  vertical-align: middle;
+  width: 100%;
+}
+.popout-video--popout {
+  animation: popin .5s ease-in-out forwards;
+  background: #2f3438;
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+  height: auto;
+  left: 0;
+  max-width: 100%;
+  position: fixed;
+  top: 0;
+  width: 450px;
+  z-index: 999;
+}
+@keyframes popin {
+  100% {
+    top: 0;
+  }
+}
+.close-video {
+  align-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  height: 1.7rem;
+  justify-content: center;
+  pointer-events: all;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  transition: background .25s ease;
+  width: 1.77rem;
+  z-index: 3;
+}
+.close-video::after,
+.close-video::before {
+  background: #fff;
+  content: "";
+  height: 2px;
+  margin: auto;
+  position: absolute;
+  width: 1rem;
+}
+.close-video::before {
+  transform: rotate(45deg);
+}
+.close-video::after {
+  transform: rotate(-45deg);
+}
+.popout-video--popout .tv-iframe {
+  height: 250px;
+}
+.score_iframe {
+  border: 0;
+  display: block;
+  height: 72px;
+  margin: 0;
+  vertical-align: top;
+  width: 100%;
+}
+.score_iframe_short {
+  border: 0;
+  display: block;
+  height: 72px;
+  margin: 0;
+  vertical-align: top;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .score_iframe,
+  .score_iframe_short {
+    /* Fit the vendor's 105px cricket scorecard plus document margins. */
+    height: 125px;
+  }
+}
+.game-detail-scorecard {
+  background-position: center;
+}
+.game-detail-scorecard::before {
+  background-color: transparent;
+}
+.tv-iframe-placeholder {
+  align-items: center;
+  background: #101820;
+  color: rgba(255, 255, 255, 0.82);
+  display: flex;
+  height: 221px;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  width: 100%;
+}
+.detail-media-toolbar {
+  align-items: center;
+  background: #2c3e50d9;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 4px 8px;
+}
+.score-frame-container {
+  display: block;
+  line-height: 0;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  width: 100%;
+}
+.detail-media-toggle {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0;
+}
+.detail-media-toggle.active,
+.detail-media-toggle:hover:not(:disabled) {
+  color: #0d6efd;
+}
+.detail-media-toggle:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.live-match-title-toggle {
+  align-items: center;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+  width: 100%;
+}
+.live-match-title-toggle i {
+  color: #fff;
+  font-size: 0.75rem;
+  margin-right: 0.5rem;
+}
+.match-detail-mobile-home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  text-decoration: none;
+}
+.match-detail-mobile-home-link i {
+  font-size: 18px;
+  color: var(--text-primary);
+}
+.game-market.market-6 .fancy-market .market-nation-detail {
+  align-items: flex-start;
+}
+.game-market.market-6 .fancy-market .market-nation-detail .market-nation-name {
+  width: auto;
+  color: #333333;
+}
+.khado-difference-badge {
+  align-items: center;
+  align-self: center;
+  background: linear-gradient(180deg, #5ba9dc 0%, #2584bd 100%);
+  border-radius: 50%;
+  color: #fff;
+  display: inline-flex;
+  flex: 0 0 26px;
+  font-size: 12px;
+  font-weight: 700;
+  height: 26px;
+  justify-content: center;
+  line-height: 1;
+  min-width: 26px;
+  padding: 0 4px;
+}
+.fancy-market-row-values {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.fancy-market-book-slot {
+  display: inline-flex;
+  justify-content: flex-end;
+  min-width: 64px;
+}
+.game-market.market-6 .fancy-market .fancy-market-row-values .market-book {
+  margin-left: 0;
+  min-width: 0;
+}
+.game-market.market-6 .fancy-market .market-nation-detail .market-book {
+  margin-left: auto;
+  min-width: 72px;
+  text-align: right;
+}
+.game-market.market-6.single-positive-column .market-nation-detail {
+  width: calc(100% - 160px);
+}
+.game-market.market-6.single-positive-column .suspended-row::after,
+.game-market.market-6.single-positive-column .suspended-table::after {
+  width: 160px;
+}
+.cricket-casino-sections {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 2px 4px;
+}
+.cricket-casino-market {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+.cricket-casino-market .market-title {
+  width: 100%;
+}
+.cricket-casino-market .market-nation-detail {
+  width: calc(100% - 100px);
+}
+.cricket-casino-market .market-odd-box {
+  min-height: 42px;
+  width: 100px;
+}
+.cricket-casino-header .market-nation-detail {
+  color: var(--text-info);
+  font-weight: 700;
+}
+.cricket-casino-header .market-nation-detail .market-book {
+  margin-left: auto;
+}
+.cricket-casino-market .market-odd {
+  font-size: 18px;
+  font-weight: 700;
+}
+@media (max-width: 767px) {
+  .cricket-casino-sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cricket-casino-market .market-nation-detail {
+    width: calc(100% - 72px);
+  }
+  .cricket-casino-market .market-odd-box {
+    width: 72px;
+  }
+}
+@media (min-width: 768px) {
+  .detail-page .toss-market-table,
+  .detail-page .line-market-table {
+    flex-basis: calc(100% - 4px);
+    min-width: calc(100% - 4px);
+    max-width: calc(100% - 4px);
+    width: calc(100% - 4px);
+  }
+}
+.detail-page .line-market-table .market-nation-detail {
+  order: 0;
+}
+.desktop-place-bet .line-market-bet-slip .place-bet-for {
+  width: calc(100% - 270px);
+}
+.desktop-place-bet .line-market-bet-slip .place-bet-odds {
+  width: 100px;
+}
+.line-market-odds-control {
+  align-items: stretch;
+  display: flex;
+  width: 100%;
+}
+.desktop-place-bet .line-market-odds-control input.form-control {
+  border-radius: 0;
+  flex: 1 1 auto;
+  font-weight: 700;
+  min-width: 0;
+  text-align: center;
+  width: auto;
+}
+.line-market-odds-button {
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 0;
+  border-radius: 0;
+  color: var(--text-secondary);
+  display: flex;
+  flex: 0 0 28px;
+  justify-content: center;
+  padding: 0;
+  width: 28px;
+}
+.line-market-odds-button:disabled {
+  opacity: 0.65;
+}
+.place-bet-modal .line-market-odds-control .stakeactionminus {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+.detail-page .market-row {
+  background-color: #fff;
+}
+.detail-page .market-nation-detail .market-book {
+  font-weight: 700;
+}
+.detail-page .market-nation-detail .market-book-static,
+.detail-page .market-nation-detail .market-book-static:hover {
+  cursor: default;
+}
+.bookmaker-market-table {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+.bookmaker-market-table .bookmaker-ladder-muted {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  opacity: 0.9;
+}
+.detail-page .match-odds-market > .market-title {
+  align-items: center;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.detail-page .match-odds-market > .market-title span {
+  line-height: 1.2;
+}
+@media (max-width: 767.98px) {
+  .game-market.market-6.single-positive-column .market-nation-detail {
+    width: calc(100% - 20%);
+  }
+  .game-market.market-6.single-positive-column .suspended-row::after,
+  .game-market.market-6.single-positive-column .suspended-table::after {
+    width: 20%;
+  }
+  .detail-page .game-market.market-4 .mobile-ladder-cell {
+    display: none;
+  }
+  .detail-page .game-market.market-4 .market-nation-detail,
+  .detail-page .game-market.market-4 .market-header .market-nation-detail {
+    width: calc(100% - 40%);
+  }
+  .detail-page .game-market.market-4:not(.mobile-full-ladder-market) .market-odd-box {
+    width: 20%;
+  }
+  .detail-page .game-market.market-4:not(.mobile-full-ladder-market) .suspended-row::after,
+  .detail-page .game-market.market-4:not(.mobile-full-ladder-market) .suspended-table::after {
+    width: 40%;
+  }
+  .detail-page .game-market.market-4.mobile-full-ladder-market .mobile-ladder-cell {
+    display: flex;
+  }
+  .detail-page .game-market.market-4.mobile-full-ladder-market .market-nation-detail,
+  .detail-page .game-market.market-4.mobile-full-ladder-market .market-header .market-nation-detail {
+    width: calc(100% - 72%);
+  }
+  .detail-page .game-market.market-4.mobile-full-ladder-market .market-odd-box {
+    width: 12%;
+  }
+  .detail-page .game-market.market-4.mobile-full-ladder-market .suspended-row::after,
+  .detail-page .game-market.market-4.mobile-full-ladder-market .suspended-table::after {
+    width: 72%;
+  }
+}
+.game-detail-fancy-tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 2px;
+}
+.game-detail-fancy-tab {
+  background: rgba(44, 62, 80, 0.85);
+  border: 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  text-transform: uppercase;
+}
+.game-detail-fancy-tab.active {
+  background: #0088cc;
+}
+.fancy-reference-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px 80px;
+}
+.fancy-reference-label {
+  grid-column: 1;
+  min-width: 0;
+}
+.fancy-reference-header .market-odd-box {
+  width: auto;
+}
+.fancy-reference-row {
+  border-bottom: 1px solid #999;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px 80px;
+}
+.fancy-reference-name {
+  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-column: 1;
+  gap: 8px;
+  min-width: 0;
+  padding: 2px 5px;
+}
+.fancy-reference-text {
+  min-width: 0;
+}
+.fancy-reference-name-main {
+  color: #000;
+  font-size: 12px;
+  font-weight: 600;
+}
+.fancy-reference-book {
+  color: #000;
+  font-size: 12px;
+}
+.fancy-reference-meta {
+  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+.fancy-reference-info {
+  position: relative;
+}
+.fancy-reference-info-button {
+  background: transparent;
+  border: 0;
+  color: #7e182d;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+}
+.fancy-reference-tooltip {
+  background: #7e182d;
+  border-radius: 4px;
+  bottom: calc(100% + 8px);
+  color: #fff;
+  display: none;
+  font-size: 11px;
+  left: 50%;
+  padding: 4px 8px;
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 4;
+}
+.fancy-reference-tooltip::after {
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #7e182d;
+  content: "";
+  left: 50%;
+  position: absolute;
+  top: 100%;
+  transform: translateX(-50%);
+}
+.fancy-reference-info:hover .fancy-reference-tooltip,
+.fancy-reference-info:focus-within .fancy-reference-tooltip {
+  display: block;
+}
+.fancy-reference-odds {
+  display: grid;
+  grid-column: 2 / 4;
+  grid-template-columns: 80px 80px;
+  position: relative;
+}
+.desktop-place-bet .place-bet-box {
+  border-top: 1px solid var(--table-border);
+  position: relative;
+}
+.desktop-place-bet .place-bet-empty {
+  color: var(--text-table);
+  padding: 10px;
+}
+.desktop-place-bet .place-bet-footer {
+  color: var(--text-table);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px 6px;
+}
+.desktop-place-bet .place-bet-footer span {
+  font-size: 12px;
+}
+.my-bets .table tbody tr.bet-row-back td {
+  background: #8ec5f2;
+  color: #222;
+}
+.my-bets .table tbody tr.bet-row-lay td {
+  background: #f5bcc9;
+  color: #222;
+}
+.api-loader-badge {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+}
+.api-loader-spinner {
+  animation: api-loader-spin .8s linear infinite;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  border-top-color: currentColor;
+  display: inline-block;
+  height: 18px;
+  width: 18px;
+}
+.bet-slip-loader-overlay {
+  align-items: center;
+  background: rgba(255, 232, 236, 0.28);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+  z-index: 3;
+}
+.bet-slip-loader {
+  animation: bet-slip-loader-spin 1s linear infinite;
+  height: 28px;
+  position: relative;
+  width: 28px;
+}
+.bet-slip-loader-dot {
+  background: #111;
+  border-radius: 50%;
+  display: block;
+  height: 5px;
+  left: 50%;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  position: absolute;
+  top: 50%;
+  width: 5px;
+}
+.bet-slip-loader-dot-1 {
+  transform: translate(0, -11px);
+}
+.bet-slip-loader-dot-2 {
+  transform: translate(10px, -3px);
+}
+.bet-slip-loader-dot-3 {
+  transform: translate(6px, 9px);
+}
+.bet-slip-loader-dot-4 {
+  transform: translate(-6px, 9px);
+}
+.bet-slip-loader-dot-5 {
+  transform: translate(-10px, -3px);
+}
+
+.match-detail-loader {
+  align-items: center;
+  background: var(--bg-table);
+  display: flex;
+  flex: 0 0 100%;
+  justify-content: center;
+  min-height: calc(100vh - 190px);
+  width: 100%;
+}
+.sports-bet-modal-body .place-bet-modal {
+  position: relative;
+}
+/* Mobile bet slip sits flush at the top, overriding the centred card modal in custom.css. */
+@media (max-width: 767px) {
+  .sports-bet-modal.modal.show {
+    padding: 0 !important;
+  }
+  .sports-bet-modal.modal.show .modal-dialog {
+    display: block;
+    margin: 0;
+    max-width: none;
+    min-height: 0;
+    width: 100%;
+  }
+  .sports-bet-modal.modal.show .modal-content {
+    border: 0;
+    border-radius: 0;
+    max-height: none;
+  }
+  .sports-bet-modal.modal.show .modal-body {
+    max-height: none;
+    padding: 0;
+  }
+}
+@keyframes api-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes bet-slip-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.fancy-reference-odds .market-odd-box {
+  max-width: none;
+  width: auto;
+}
+.fancy-reference-overlay {
+  align-items: center;
+  background-color: #00000099;
+  color: #f00;
+  display: flex;
+  font-family: Roboto Condensed, sans-serif;
+  font-weight: 600;
+  height: 100%;
+  justify-content: center;
+  left: 0;
+  letter-spacing: 1.6px;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 2;
+}
+@media (max-width: 991.98px) {
+  .fancy-reference-header,
+  .fancy-reference-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20%) minmax(0, 20%);
+  }
+  .fancy-reference-odds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fancy-reference-odds .market-odd-box {
+    width: auto;
+  }
+}
+@media screen and (max-width:800px) {
+  .tv-iframe {
+    height: 221px;
+  }
+}

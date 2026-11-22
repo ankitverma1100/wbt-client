@@ -4,44 +4,34 @@ interface Props {
   ledgerData: any;
 }
 
-const CasinoBetLedger: FC<Props> = ({ ledgerData }) => {
-  return (
-    <div className="show-bets show-bets-casino">
-      <div className="col-12 mt-4 p-0 ng-star-inserted">
-        <span className="title">BETS</span>
-        {ledgerData?.map((items) => {
-          return (
-            <div className="bid_section casino_bid">
-              <div className="your_betSection ">
-                <div className="text-left-cls">
-                  <div className="level">RoundId</div>
-                  <div className="value">{items?.marketId}</div>
-                </div>
-                <div className="text-left-cls">
-                  <div className="level">Amount</div>
-                  <div className="value">{items?.amount}</div>
-                </div>
-                <div className="text-left-cls">
-                  <div className="level">RATE</div>
-                  <div className="value">
-                    {Number(parseFloat(items.rate).toFixed(2))}
-                  </div>
-                </div>
-                <div className="text-left-cls">
-                  <div className="level">Player</div>
-                  <div className="value">{items?.selectionName}</div>
-                </div>
-                <div className="text-left-cls ">
-                  <div className="level">Win</div>
-                  <div className="value">{items?.winner}</div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+const CasinoBetLedger: FC<Props> = ({ ledgerData }) => (
+  <div className="mb-2 report-section">
+    <div className="matched-bet-title">Bets</div>
+    <div className="table-responsive">
+      <table className="table table-bordered table-striped mb-0">
+        <thead>
+          <tr>
+            <th>Round Id</th>
+            <th className="text-end">Amount</th>
+            <th className="text-end">Rate</th>
+            <th>Player</th>
+            <th>Win</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ledgerData?.map((items: any, index: number) => (
+            <tr key={index}>
+              <td>{items?.marketId}</td>
+              <td className="text-end">{items?.amount}</td>
+              <td className="text-end">{Number(parseFloat(items.rate).toFixed(2))}</td>
+              <td>{items?.selectionName}</td>
+              <td>{items?.winner}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
-  );
-};
+  </div>
+);
 
 export default CasinoBetLedger;

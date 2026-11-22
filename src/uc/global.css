@@ -1,0 +1,489 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700;900&display=swap');
+
+:root {
+  font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+@media (min-width: 1200px) {
+  .account-statement-form .account-statement-date .form-control {
+    width: 65%;
+  }
+
+  .account-statement-table .report-date {
+    width: 12.7%;
+  }
+
+  .account-statement-table .report-sr {
+    width: 4.7%;
+  }
+
+  .account-statement-table .report-amount {
+    width: 6.7%;
+  }
+
+  /* Remark takes whatever width is left. */
+  .account-statement-table .account-statement-remark-column {
+    width: auto;
+  }
+
+  .current-bet-table .current-bet-sport {
+    width: 11.3%;
+  }
+
+  .current-bet-table .current-bet-event {
+    width: 21.8%;
+  }
+
+  .current-bet-table .current-bet-market {
+    width: 16.2%;
+  }
+
+  .current-bet-table .current-bet-nation {
+    width: 20.8%;
+  }
+
+  .current-bet-table .report-amount {
+    width: 6.7%;
+  }
+
+  .current-bet-table .report-date {
+    width: 12.7%;
+  }
+
+  /* Checkbox column takes whatever width is left. */
+  .current-bet-table .report-action {
+    width: auto;
+  }
+}
+
+@media (max-width: 1199px) {
+  .account-statement-form .account-statement-date {
+    flex: 0 0 37.5%;
+    max-width: 37.5%;
+  }
+
+  .account-statement-form .account-statement-date:nth-child(2) {
+    margin-left: 12.5%;
+  }
+}
+
+.change-password-field {
+  margin-bottom: 16px;
+}
+
+.change-password-form .btn {
+  margin-bottom: 16px;
+  min-height: 45px;
+}
+
+/* Desktop: one field per row, in the left half of the card. */
+@media (min-width: 992px) {
+  .change-password-form > [class*="col"] {
+    flex: 0 0 50%;
+    max-width: 50%;
+    margin-right: 50%;
+  }
+}
+
+.activity-log-username-column {
+  width: 22%;
+}
+
+.activity-log-date-column {
+  width: 40%;
+}
+
+.activity-log-password-username-column {
+  width: 19%;
+}
+
+.activity-log-password-date-column {
+  width: 34%;
+}
+
+.activity-log-password-ip-column {
+  width: 20%;
+}
+
+.activity-log-password-browser-column {
+  width: 27%;
+}
+
+.activity-log-view-detail {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1;
+  margin-left: 8px;
+  padding: 2px;
+}
+
+.activity-log-view-detail:hover,
+.activity-log-view-detail:focus-visible {
+  opacity: 0.7;
+}
+
+.activity-log-browser-detail {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.activity-log-browser-tooltip {
+  position: fixed;
+  z-index: 10000;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 24px));
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #171717;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.4;
+  pointer-events: none;
+  text-align: center;
+  transform: translate(-50%, -100%);
+  white-space: normal;
+}
+
+.activity-log-browser-tooltip::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: 7px solid transparent;
+  border-top-color: #171717;
+  content: '';
+  transform: translateX(-50%);
+}
+
+.account-statement-remark-column {
+  width: 1%;
+  max-width: 420px;
+}
+
+.account-statement-remark-content {
+  display: inline-block;
+  width: max-content;
+  max-width: 420px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Home match feed: loading, error and live states */
+.bet-table-row-skeleton .skeleton-line {
+  display: block;
+  height: 14px;
+  margin: 6px 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(128, 128, 128, 0.15) 25%, rgba(128, 128, 128, 0.3) 50%, rgba(128, 128, 128, 0.15) 75%);
+  background-size: 200% 100%;
+  animation: bet-table-skeleton-shimmer 1.2s ease-in-out infinite;
+}
+
+.bet-table-row-skeleton .skeleton-line-odd {
+  max-width: 64px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@keyframes bet-table-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* The In-Play ticker can hold every live event: keep it to one scrolling row
+   of five, the same item width the single-sport ticker uses */
+@media (min-width: 1200px) {
+  .latest-event-live {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+  }
+
+  .latest-event-live .latest-event-item {
+    flex: 0 0 calc(20% - 4px);
+  }
+}
+
+.latest-event-item-skeleton {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-height: 31px;
+}
+
+.latest-event-skeleton-icon,
+.latest-event-skeleton-line {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0.12) 75%);
+  background-size: 200% 100%;
+  animation: bet-table-skeleton-shimmer 1.2s ease-in-out infinite;
+}
+
+.latest-event-skeleton-icon {
+  border-radius: 50%;
+  flex: 0 0 15px;
+  height: 15px;
+}
+
+.latest-event-skeleton-line {
+  border-radius: 4px;
+  height: 12px;
+  max-width: 110px;
+  width: 65%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bet-table-row-skeleton .skeleton-line,
+  .latest-event-skeleton-icon,
+  .latest-event-skeleton-line {
+    animation: none;
+  }
+}
+
+.bet-table-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.bet-table-retry {
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  padding: 2px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.market-header-min-max {
+  color: #087f9c;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: left;
+  word-break: normal;
+}
+
+.game-detail-fancy-tabs .fancy-min-max {
+  color: #087f9c;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  word-break: normal;
+}
+
+.grouped-market-tabs-block {
+  margin-top: 4px;
+}
+
+.grouped-market-tabs {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 0 8px 3px;
+}
+
+.grouped-market-tab {
+  background: var(--bg-secondary85);
+  border: 1px solid currentColor;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 700;
+  min-width: 190px;
+  padding: 9px 22px;
+  text-transform: uppercase;
+}
+
+.grouped-market-tab.active {
+  background: #fff;
+  color: #111;
+}
+
+@media (max-width: 767.98px) {
+  .grouped-market-tabs {
+    justify-content: flex-start;
+  }
+
+  .grouped-market-tab {
+    font-size: 12px;
+    min-width: auto;
+    padding: 7px 14px;
+  }
+}
+
+/* Coming soon panel (home tabs + standalone page) */
+.coming-soon-panel {
+  margin-top: 8px;
+}
+
+.coming-soon-panel-body {
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.coming-soon-panel-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.coming-soon-panel-text {
+  color: var(--text-table);
+  margin-bottom: 6px;
+}
+
+.coming-soon-panel-text:last-child {
+  margin-bottom: 0;
+}
+.live-score-frame {
+  border: 0;
+  display: block;
+  height: 80px;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .live-score-frame {
+    height: 125px;
+  }
+}
+
+/* In-Play live events */
+.live-matches-reconnecting {
+  font-size: 12px;
+  opacity: 0.75;
+  padding: 6px 8px;
+  text-align: right;
+}
+
+.live-matches-group {
+  margin-bottom: 8px;
+}
+
+.live-matches-group-header {
+  align-items: center;
+  background: var(--bg-secondary85);
+  color: var(--text-secondary);
+  display: flex;
+  font-weight: 700;
+  gap: 6px;
+  padding: 6px 8px;
+}
+
+.live-matches-count {
+  font-size: 12px;
+  margin-left: auto;
+  opacity: 0.75;
+}
+
+/* In-Play page: same tab-row layout as the home page, without its capped table height */
+.in-play-page .center-container {
+  width: 100%;
+}
+
+.in-play-page .center-container .nav.sports-tab {
+  flex-wrap: nowrap;
+  height: auto;
+}
+
+.in-play-page .center-container .nav.sports-tab .nav-item {
+  width: auto;
+}
+
+@media (min-width: 1200px) {
+  .in-play-page .center-container .nav.sports-tab {
+    background-color: transparent;
+  }
+}
+
+/* Font Awesome 7 gives .fas a fixed width; center it like the custom .icon glyphs */
+.sports-tab .nav-link i.fas {
+  margin-inline: auto;
+}
+
+/* Sidebar sports tree: smooth expand/collapse (height is set by SidebarCollapse) */
+.sidebar-collapse {
+  overflow: hidden;
+  transition: height 0.25s ease;
+}
+
+/* Hide collapsed links from keyboard/screen readers once the animation ends */
+.sidebar-collapse:not(.open) {
+  visibility: hidden;
+  transition: height 0.25s ease, visibility 0s 0.25s;
+}
+
+/* Route loader: same spinner as the match detail page, available before page CSS loads */
+.bet-slip-loader {
+  animation: bet-slip-loader-spin 1s linear infinite;
+  height: 28px;
+  position: relative;
+  width: 28px;
+}
+.bet-slip-loader-dot {
+  background: #111;
+  border-radius: 50%;
+  display: block;
+  height: 5px;
+  left: 50%;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  position: absolute;
+  top: 50%;
+  width: 5px;
+}
+.bet-slip-loader-dot-1 {
+  transform: translate(0, -11px);
+}
+.bet-slip-loader-dot-2 {
+  transform: translate(10px, -3px);
+}
+.bet-slip-loader-dot-3 {
+  transform: translate(6px, 9px);
+}
+.bet-slip-loader-dot-4 {
+  transform: translate(-6px, 9px);
+}
+.bet-slip-loader-dot-5 {
+  transform: translate(-10px, -3px);
+}
+.match-detail-loader {
+  align-items: center;
+  background: var(--bg-table);
+  display: flex;
+  flex: 0 0 100%;
+  justify-content: center;
+  min-height: calc(100vh - 190px);
+  width: 100%;
+}
+@keyframes bet-slip-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,54 +1,49 @@
-import { useEffect } from "react";
-
-const AllBets = ({ betList }) => {
-  const totalAmount =
-    betList?.data?.reduce((sum, item) => sum + (Number(item?.pnl) || 0), 0) ??
-    0;
+const AllBets = ({ betList }: { betList: any }) => {
+  const rows = betList?.data ?? [];
+  const totalAmount = rows.reduce((sum: number, item: any) => sum + (Number(item?.pnl) || 0), 0);
 
   return (
     <>
-      <div className="gx-bg-grey gx-text-center gx-py-2 gx-px-3 gx-text-white gx-fs-sm gx-font-weight-semi-bold gx-d-flex gx-justify-content-between gx-align-items-center gx-text-uppercase gx-border-bottom">
-        <span></span>
-        <span>Casino Bet List </span>
-        <span style={{ marginRight: "3px" }}>
-          {" "}
-          P/L :{" "}
-          <span className={totalAmount > 0 ? "gx-text-green" : "gx-text-red"}>
-            {totalAmount?.toFixed(2)}
-          </span>{" "}
+      <div className="matched-bet-title d-flex justify-content-between">
+        <span>Casino Bet List</span>
+        <span>
+          P/L:{" "}
+          <span className={totalAmount > 0 ? "text-success" : "text-danger"}>
+            {totalAmount.toFixed(2)}
+          </span>
         </span>
       </div>
-      <div
-        style={{
-          overflow: "scroll",
-        }}>
-        <table style={{ tableLayout: "auto" }} className="main_table">
-          <colgroup />
-          <thead className="ant-table-thead">
+      <div className="table-responsive">
+        <table className="table table-bordered table-striped mb-0">
+          <thead>
             <tr>
-              <th className="ant-table-cell">Team</th>
-              <th className="ant-table-cell">Mode</th>
-              <th className="ant-table-cell">Rate</th>
-              <th className="ant-table-cell">Amount</th>
-              <th className="ant-table-cell">Result</th>
-              <th className="ant-table-cell">Date &amp; Time</th>
+              <th>Team</th>
+              <th>Mode</th>
+              <th className="text-end">Rate</th>
+              <th className="text-end">Amount</th>
+              <th>Result</th>
+              <th>Date &amp; Time</th>
             </tr>
           </thead>
-          <tbody className="ant-table-tbody">
-            {betList?.data?.map((items) => {
-              return (
-                <tr>
-                  <td className="ant-table-cell">{items?.selectionName}</td>
-                  <td className="ant-table-cell">
-                    {items?.back ? "Back" : "Lay"}
-                  </td>
-                  <td className="ant-table-cell">{items?.odds}</td>
-                  <td className="ant-table-cell">{items?.stake}</td>
-                  <td className="ant-table-cell">{items?.result}</td>
-                  <td className="ant-table-cell">{items?.date}</td>
+          <tbody>
+            {rows.length ? (
+              rows.map((items: any, index: number) => (
+                <tr key={index}>
+                  <td>{items?.selectionName}</td>
+                  <td>{items?.back ? "Back" : "Lay"}</td>
+                  <td className="text-end">{items?.odds}</td>
+                  <td className="text-end">{items?.stake}</td>
+                  <td>{items?.result}</td>
+                  <td className="text-nowrap">{items?.date}</td>
                 </tr>
-              );
-            })}
+              ))
+            ) : (
+              <tr>
+                <td colSpan={6} className="text-center">
+                  No bets
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
