@@ -10,7 +10,7 @@ const getPageClass = (pathname: string) => {
   if (pathname.includes("/match-deatils/") || /\/main\/casino\/[^/]+/.test(pathname))
     return "detail-page";
   if (/\/main\/(dashboard|matches)\b/.test(pathname)) return "home-page";
-  if (/\/main\/(casino|freegames)\b/.test(pathname)) return "list-page";
+  if (/\/main\/(casino|freegames|aura-casino)\b/.test(pathname)) return "list-page";
   return "report-page";
 };
 

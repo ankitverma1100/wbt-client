@@ -7,6 +7,7 @@ import { LiveCasinoList } from "../../Common/uc/CasinoGrid";
 const QUICK_LINKS = [
   { to: "/main/matches", icon: "fa-play-circle", label: "In-Play" },
   { to: "/main/casino", icon: "fa-dice", label: "Casino" },
+  { to: "/main/aura-casino", icon: "fa-dharmachakra", label: "Aura Casino" },
   { to: "/main/freegames", icon: "fa-gamepad", label: "Free Games" },
   { to: "/main/ledger", icon: "fa-book", label: "Ledger" },
   { to: "/main/statement", icon: "fa-file-invoice", label: "Statement" },

@@ -53,6 +53,8 @@ const Changepassword = lazy(
 const Rule = lazy(() => import("./Pages/Rule/Rule"));
 const GameDetails = lazy(() => import("./Pages/GameDetails/GameDetails"));
 const Freegames = lazy(() => import("./Pages/Freegames/Freegames"));
+const AuraCasinoLobby = lazy(() => import("./Pages/AuraCasino/AuraCasinoLobby"));
+const AuraCasinoGame = lazy(() => import("./Pages/AuraCasino/AuraCasinoGame"));
 const CasinoMainPage = lazy(
   () => import("./Pages/CasinoDetails/CasinoMainPage")
 );
@@ -128,6 +130,14 @@ export const router = createBrowserRouter([
       {
         path: "ledgerDetails/:id",
         element: <LedgerDetails />,
+      },
+      {
+        path: "aura-casino",
+        element: withLoader(AuraCasinoLobby),
+      },
+      {
+        path: "aura-casino/:gameId",
+        element: withLoader(AuraCasinoGame),
       },
       {
         path: "casino/:id",

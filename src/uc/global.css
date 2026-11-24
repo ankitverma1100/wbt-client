@@ -487,3 +487,15 @@ body {
     transform: rotate(360deg);
   }
 }
+/* Aura casino entry on the Casino page */
+.aura-casino-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  text-decoration: none;
+}
+.aura-casino-entry-cta {
+  font-size: 12px;
+  font-weight: 600;
+}
