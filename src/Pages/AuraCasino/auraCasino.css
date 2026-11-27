@@ -1,30 +1,55 @@
 /* ---------- Lobby ---------- */
+/* Tab strip copied from unicric7's mobile menu-tabs (CRASH | SPORTS | MATKA ...):
+   black bar, white bold uppercase labels, 1px dividers, 2px bar on top of the active tab */
 .aura-tabs {
   display: flex;
-  gap: 6px;
-  margin-top: 8px;
+  align-items: stretch;
+  height: 37px;
+  margin-top: 0;
+  background: var(--bg-primary);
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
 }
 .aura-tabs::-webkit-scrollbar {
   display: none;
 }
 .aura-tab {
+  position: relative;
   flex: 0 0 auto;
-  padding: 6px 14px;
-  border: 1px solid var(--bg-primary);
-  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
   background: transparent;
-  color: var(--text-body);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.aura-tab.active {
-  background: var(--bg-primary);
   color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
 }
-.aura-casino-lobby .casino-list-item {
+.aura-tab::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 1px;
+  height: 20px;
+  transform: translateY(-50%);
+  background: var(--text-primary);
+}
+.aura-tab.active::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--bg-sidebar);
+}
+.aura-game-grid .casino-list-item {
   cursor: pointer;
 }
 
@@ -46,168 +71,6 @@
 }
 @media (max-width: 767px) {
   .aura-casino-iframe {
-    height: calc(100dvh - 110px);
-  }
-}
-
-/* ---------- "1 Point = ₹10" notice ---------- */
-.aura-notice-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1060;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(0, 0, 0, 0.75);
-}
-.aura-notice {
-  position: relative;
-  width: 100%;
-  max-width: 400px;
-  margin-top: 90px;
-  padding-top: 110px;
-  background: #2f3c42;
-  border-radius: 4px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-  color: #fff;
-  text-align: center;
-}
-.aura-notice-close {
-  position: absolute;
-  top: -24px;
-  right: -12px;
-  width: 44px;
-  height: 44px;
-  border: 3px solid #fff;
-  border-radius: 50%;
-  background: #111;
-  color: #fff;
-  font-size: 20px;
-  line-height: 1;
-}
-
-/* Hero: cards + roulette wheel + chips rising out of the top edge */
-.aura-notice-hero {
-  position: absolute;
-  top: -90px;
-  left: 50%;
-  width: 230px;
-  height: 190px;
-  transform: translateX(-50%);
-}
-.aura-notice-card {
-  position: absolute;
-  top: 10px;
-  width: 58px;
-  height: 82px;
-  padding: 4px 6px;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-  color: #111;
-  font-size: 18px;
-  font-weight: 700;
-  text-align: left;
-}
-.aura-notice-card--1 {
-  left: 14px;
-  transform: rotate(-18deg);
-}
-.aura-notice-card--2 {
-  left: 40px;
-  top: 2px;
-  color: #c8102e;
-  transform: rotate(-6deg);
-}
-.aura-notice-wheel {
-  position: absolute;
-  top: 20px;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 140px;
-  height: 140px;
-  transform: translateX(-42%);
-  border: 8px solid #9aa3a8;
-  border-radius: 50%;
-  background: radial-gradient(circle, #d4a63a 0 28%, #7a1414 29% 60%, #1c1c1c 61%);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 0 0 4px #c8a14a;
-  color: #f4d27a;
-  font-size: 54px;
-  animation: aura-wheel-spin 12s linear infinite;
-}
-.aura-notice-chips {
-  position: absolute;
-  right: 6px;
-  bottom: 18px;
-  color: #e6b422;
-  font-size: 44px;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
-}
-@keyframes aura-wheel-spin {
-  to {
-    transform: translateX(-42%) rotate(360deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .aura-notice-wheel {
-    animation: none;
-  }
-}
-
-.aura-notice-body {
-  padding: 4px 18px 22px;
-}
-.aura-notice-title {
-  margin: 0 0 6px;
-  color: #e7e7e7;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-.aura-notice-rate {
-  margin-bottom: 4px;
-  font-size: 30px;
-  font-weight: 800;
-  line-height: 1.2;
-}
-.aura-notice-welcome {
-  margin: 0 0 22px;
-  font-size: 18px;
-}
-.aura-notice-text {
-  max-width: 290px;
-  margin: 0 auto;
-  font-size: 17px;
-  line-height: 1.35;
-}
-.aura-notice-agree {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  border: 0;
-  border-radius: 0 0 4px 4px;
-  background: #151515;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-}
-.aura-notice-agree:hover {
-  background: #000;
-}
-
-@media (max-width: 400px) {
-  .aura-notice-close {
-    right: 0;
-  }
-  .aura-notice-rate {
-    font-size: 26px;
-  }
-  .aura-notice-welcome,
-  .aura-notice-text {
-    font-size: 16px;
+    height: calc(100dvh - 151px); /* 80px header + 34px live-event strip + 37px section strip */
   }
 }

@@ -80,7 +80,7 @@ const MatchRow = ({ match, showOdds }: { match: any; showOdds: boolean }) => {
           <span>{match.matchName}</span>
           <span className="d-none d-md-inline-block">&nbsp;/&nbsp;</span>
           <span className="match-date">
-            {moment(match.openDate).format("MMM DD YYYY, hh:mm A")}
+            {moment(match.openDate).format("DD/MM/YYYY HH:mm:ss")}
           </span>
         </Link>
         <div className="game-icons">
@@ -100,6 +100,12 @@ const MatchRow = ({ match, showOdds }: { match: any; showOdds: boolean }) => {
       </div>
       {showOdds ? (
         <>
+          {/* Mobile column labels (unicric7 markup); desktop uses the table header */}
+          {["1", "X", "2"].map((label) => (
+            <div key={label} className="bet-nation-odd d-xl-none" aria-hidden="true">
+              <b>{label}</b>
+            </div>
+          ))}
           <OddCell prices={odds.team1} />
           <OddCell prices={odds.draw} />
           <OddCell prices={odds.team2} />

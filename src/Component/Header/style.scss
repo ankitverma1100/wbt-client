@@ -1,31 +1,15 @@
 // Header uses unicric's stylesheet (src/uc). Only ant-client specifics live here.
 .header {
-  // Red top bar; nav bar switches to the primary (black) colour for contrast.
+  // Black (primary) top bar, as on unicric7. The themed logo then uses its
+  // defaults: --text-primary lettering with the --bg-secondary accent.
   .header-top,
   .header-top .logo-header {
-    background-color: var(--bg-secondary);
-    color: var(--text-secondary);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
   }
 
-  // The bar is --bg-secondary, so the logo's accent can't use it as well.
-  .logo-header .themed-logo {
-    --logo-text: var(--text-secondary);
-    --logo-accent: var(--bg-primary);
-  }
-
-  // Phones: the vendor CSS fixes the bar at 80px, leaving an empty red strip
-  // under the balance. Size it to its content instead.
-  @media (max-width: 1199px) {
-    .header-top {
-      height: auto;
-      min-height: 56px;
-      padding: 6px 8px;
-    }
-
-    .search-box-container:empty {
-      display: none;
-    }
-  }
+  // Phones: the vendor CSS gives the bar unicric7's fixed 80px (logo + balance,
+  // then the search / ticker row), so no height override here.
 
   .header-bottom {
     background-color: var(--bg-primary);
@@ -62,5 +46,108 @@
   .header-bottom .nav-link.active {
     background-color: var(--bg-secondary);
     color: var(--text-secondary);
+  }
+}
+
+// ---- Mobile section strip (MenuStrip.tsx), copied from unicric7's menu-tabs ----
+// Black bar, white bold uppercase labels, 1px dividers, 2px bar on top of the active item.
+.menu-strip {
+  background-color: var(--bg-primary);
+
+  ul {
+    display: flex;
+    height: 37px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  li {
+    flex: 0 0 auto;
+    display: flex;
+    list-style: none;
+  }
+
+  .menu-strip-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: 1px;
+      height: 20px;
+      transform: translateY(-50%);
+      background-color: var(--text-primary);
+    }
+
+    &.active::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--bg-sidebar);
+    }
+  }
+
+  .menu-strip-icon {
+    font-size: 15px;
+    color: var(--bg-secondary);
+    transform: rotate(-20deg);
+  }
+}
+
+// ---- Mobile live-event strip (LatestEvents.tsx) ---------------------------------
+// Pixel-matched to unicric7: the vendor .latest-event rules give the black base
+// (padding 0 5px 5px) and 4px black gaps; this adds unicric7's 29px button
+// height, icon spacing and ellipsis on long names.
+.header-latest-event {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .latest-event-item {
+    flex: 1 0 0;
+    height: 29px;
+
+    a {
+      min-width: 0;
+    }
+
+    i {
+      flex: 0 0 auto;
+      font-size: 18px;
+    }
+
+    a span {
+      min-width: 0;
+      max-width: calc(100% - 28px);
+      margin-left: 5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
 }

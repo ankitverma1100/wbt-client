@@ -9,7 +9,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Home", to: "/main/dashboard", icon: "fa-home" },
   { label: "In-Play", to: "/main/matches", icon: "fa-play-circle" },
   { label: "Casino", to: "/main/casino", icon: "fa-dice" },
-  { label: "Aura Casino", to: "/main/aura-casino", icon: "fa-dharmachakra" },
   { label: "Free Games", to: "/main/freegames", icon: "fa-gamepad" },
   { label: "My Ledger", to: "/main/ledger", icon: "fa-book" },
   { label: "Statement", to: "/main/statement", icon: "fa-file-invoice" },

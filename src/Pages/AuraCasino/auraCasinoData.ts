@@ -18,7 +18,10 @@ export const AURA_CASINO_URL = String(env.VITE_AURA_CASINO_URL || "https://aurag
   .replace(/\/+$/, "");
 export const AURA_OPERATOR_ID = String(env.VITE_AURA_OPERATOR_ID || "9689").trim();
 // Aura routes wallet callbacks by this namespace prefix on our token.
-export const AURA_TOKEN_PREFIX = String(env.VITE_AURA_TOKEN_PREFIX || "antpro-").trim();
+export const AURA_TOKEN_PREFIX = String(env.VITE_AURA_TOKEN_PREFIX || "ant99-").trim();
+
+// 1 Aura point = this many rupees; shown in the pre-lobby agreement (AuraNotice.tsx).
+export const AURA_POINT_MULTIPLIER = 3;
 
 export const AURA_TABS = ["All Games", "Teenpatti", "Poker", "Roulette", "Baccarat", "Virtual"] as const;
 export type AuraTab = (typeof AURA_TABS)[number];
@@ -110,6 +113,17 @@ export const auraVirtualGames: AuraGame[] = [
 
 export const auraCasinoGames: AuraGame[] = Object.values(auraCasinoCollections).flat();
 
+/**
+ * Crash game behind the header's CRASH link. Not shown in the tile grid.
+ * 677222 is the launch ID unicric7 uses for Aura's Aviator (same operator 9689).
+ */
+export const AURA_CRASH_GAME: AuraGame = {
+  name: "Aviator",
+  gameId: 67722,
+  launchId: "677222",
+  thumb: "",
+};
+
 export function getAuraGamesByTab(tab: AuraTab = "All Games"): AuraGame[] {
   if (tab === "Virtual") return auraVirtualGames;
   if (tab === "All Games") return auraCasinoGames;
@@ -119,7 +133,7 @@ export function getAuraGamesByTab(tab: AuraTab = "All Games"): AuraGame[] {
 export function resolveAuraGame(value: string): AuraGame | null {
   const id = String(value || "").trim();
   if (!id) return null;
-  const games = [...auraCasinoGames, ...auraVirtualGames];
+  const games = [...auraCasinoGames, ...auraVirtualGames, AURA_CRASH_GAME];
   // Match launchId first: betslip launch IDs equal the base gameId, which chip UI entries share.
   return (
     games.find((game) => String(game.launchId) === id) ||

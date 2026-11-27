@@ -12,7 +12,8 @@ const AuraCasinoGame = () => {
   const iframeSrc = buildAuraGameUrl(token, launchId);
 
   return (
-    <AuraNoticeGate>
+    // Keyed by game so switching tables asks again
+    <AuraNoticeGate key={id}>
       <div className="center-container aura-casino-game">
         {iframeSrc ? (
           <iframe

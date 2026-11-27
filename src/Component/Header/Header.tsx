@@ -8,12 +8,26 @@ import {
 import { setUiMode } from "../../uiMode";
 import { ACCOUNT_ITEMS, NAV_ITEMS } from "./navItems";
 import ThemedLogo from "../../Common/uc/ThemedLogo";
+import MenuStrip from "./MenuStrip";
+import LatestEvents from "./LatestEvents";
+import HeaderSearch from "./HeaderSearch";
 import "./style.scss";
 
 interface Props {
   onMenuClick: () => void;
   userBalance?: { balance?: number; liability?: number };
 }
+
+/**
+ * Panel the header ticker message belongs to: the site's registrable domain
+ * (e.g. "antpro.co"). /message/get-message returns 400 without it. Localhost
+ * falls back to antpro.co so the dev server shows the live message.
+ */
+const getPanelName = () => {
+  const host = window.location.hostname;
+  if (!host || host === "localhost" || /^[\d.]+$/.test(host)) return "antpro.co";
+  return host.split(".").slice(-2).join(".");
+};
 
 const formatAmount = (value?: number) =>
   Number.isFinite(Number(value)) ? Number(value).toFixed(2) : "0.00";
@@ -81,7 +95,7 @@ const AccountMenu = ({
 const Header = ({ onMenuClick, userBalance }: Props) => {
   const nav = useNavigate();
   const [logOut] = useLogOutMutation();
-  const { data: messageData } = useGetMessageQuery(undefined, {});
+  const { data: messageData } = useGetMessageQuery({ panelName: getPanelName() }, {});
   const [menuOpen, setMenuOpen] = useState(false);
 
   const userId = localStorage.getItem("userId");
@@ -149,6 +163,9 @@ const Header = ({ onMenuClick, userBalance }: Props) => {
         </div>
 
         <div className="user-details">
+          <div className="search-box-container d-none d-xl-block">
+            <HeaderSearch label="Toggle desktop search" />
+          </div>
           <div className="header-rules ms-3">
             <Link className="rules-link pointer" to="/main/rules">
               <b>Rules</b>
@@ -186,9 +203,13 @@ const Header = ({ onMenuClick, userBalance }: Props) => {
           <div className="news d-none d-xl-block">{ticker}</div>
         ) : null}
         <div className="search-box-container d-xl-none">
+          <HeaderSearch label="Toggle mobile search" />
           {headerMessage ? <div className="news">{ticker}</div> : null}
         </div>
       </div>
+
+      <LatestEvents />
+      <MenuStrip />
 
       <div className="header-bottom d-none d-xl-block">
         <nav className="navbar navbar-expand">

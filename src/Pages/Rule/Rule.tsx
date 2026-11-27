@@ -4,6 +4,22 @@ import Welcome from "../../Common/Welcome";
 import ReportCard from "../../Common/uc/ReportCard";
 import { useState } from "react";
 
+/** Hindi / English jump links; each sits at the top of its language's rules. */
+const LangSwitch = ({ id, active }: { id: string; active: "hindi" | "english" }) => (
+  <div className="rules-lang-switch" id={id}>
+    <a
+      href="#hindi-rules-btns"
+      className={`btn btn-sm ${active === "hindi" ? "btn-primary" : "btn-outline-primary"}`}>
+      हिंदी
+    </a>
+    <a
+      href="#english-rules-btns"
+      className={`btn btn-sm ${active === "english" ? "btn-primary" : "btn-outline-primary"}`}>
+      English
+    </a>
+  </div>
+);
+
 const Rule = () => {
   const [open, setOpen] = useState(localStorage.getItem("isLogin"));
 
@@ -17,36 +33,14 @@ const Rule = () => {
       <ReportCard
         title="Rules"
         actions={
-          <Link className="btn btn-sm btn-light" id="create_bets" to="/main/dashboard">
+          <Link to="/main/dashboard" className="btn btn-sm btn-outline-light report-back-btn">
+            <i className="fas fa-arrow-left me-1" />
             Main Menu
           </Link>
         }>
       <div className="lang-switch-btn rules-page">
         <div className="">
-          <h1 style={{ textAlign: "center" }}>
-            <span style={{ fontSize: 20 }}>
-              <em>
-                <strong>
-                  <a className="btn btn-primary btn-sm" href="#">
-                    <span>Hindi</span>
-                  </a>
-                </strong>
-              </em>
-            </span>
-            <span style={{ color: "#000000" }}> </span>
-            <span style={{ fontSize: 20 }}>
-              <em>
-                <strong>
-                  <a
-                    className="btn btn-primary btn-sm"
-                    href="#english-rules-btns"
-                    id="hindi-rules-btns">
-                    <span>English</span>
-                  </a>
-                </strong>
-              </em>
-            </span>
-          </h1>
+          <LangSwitch id="hindi-rules-btns" active="hindi" />
           <div id="hindi-rules">
             <h1 style={{ textAlign: "center" }}>
               <span style={{ color: "#000000" }}>
@@ -2161,20 +2155,7 @@ const Rule = () => {
               </tr>
             </tbody>
           </table>
-          <h1 style={{ textAlign: "center" }}>
-            <span style={{ fontSize: 20 }}>
-              <em>
-                <strong>
-                  <a
-                    className="btn btn-primary btn-sm"
-                    href="#hindi-rules-btns"
-                    id="english-rules-btns">
-                    <span>Hindi</span>
-                  </a>
-                </strong>
-              </em>
-            </span>
-          </h1>
+          <LangSwitch id="english-rules-btns" active="english" />
           <ul>
             <li>
               <h1>
