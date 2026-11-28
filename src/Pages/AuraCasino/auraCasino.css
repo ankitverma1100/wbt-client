@@ -1,12 +1,13 @@
 /* ---------- Lobby ---------- */
 /* Tab strip copied from unicric7's mobile menu-tabs (CRASH | SPORTS | MATKA ...):
-   black bar, white bold uppercase labels, 1px dividers, 2px bar on top of the active tab */
+   white bold uppercase labels, 1px dividers, 2px bar on top of the active tab.
+   Red (secondary) so it stands apart from the black section title above it. */
 .aura-tabs {
   display: flex;
   align-items: stretch;
   height: 37px;
   margin-top: 0;
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
