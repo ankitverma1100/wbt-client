@@ -51,7 +51,7 @@ const Ledger = () => {
   };
 
   return (
-    <ReportCard title="My Ledger">
+    <ReportCard title="My Ledger" mainMenu>
       {/* Phones: one compact card per entry so amounts are never cut off. */}
       <div className="ledger-cards d-md-none">
         {isLoading ? (

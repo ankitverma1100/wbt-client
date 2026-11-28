@@ -71,6 +71,7 @@ const LedgerDetails = () => {
   return (
     <ReportCard
       title="Ledger Details"
+      mainMenu
       actions={
         <Link to="/main/ledger" className="btn btn-sm btn-outline-light report-back-btn">
           <i className="fas fa-arrow-left me-1" />

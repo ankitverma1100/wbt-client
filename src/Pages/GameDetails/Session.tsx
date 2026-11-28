@@ -38,6 +38,54 @@ interface OddsData {
   minMax: any;
 }
 
+/**
+ * Profit / loss for each possible final run of a session, from
+ * /enduser/fancy-book. The backend answers "No Data Found" until the player
+ * has a bet on that session.
+ */
+const SessionBookBody = ({ loading, rows }: { loading: boolean; rows: { odds: number; pnl: number }[] }) => {
+  if (loading) {
+    return (
+      <div className="session-book-state">
+        <span className="spinner-border spinner-border-sm" role="status" aria-label="Loading" />
+        <span>Loading book…</span>
+      </div>
+    );
+  }
+
+  if (!rows.length) {
+    return (
+      <div className="session-book-state">
+        <i className="fas fa-book-open session-book-state__icon" aria-hidden="true" />
+        <strong>No bets on this session yet</strong>
+        <span>Once you bet, your profit or loss for every run shows here.</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="session-book-list" role="table" aria-label="Profit or loss by run">
+      <div className="session-book-row session-book-row--head" role="row">
+        <span role="columnheader">Run</span>
+        <span role="columnheader">Profit / Loss</span>
+      </div>
+      {rows.map((item, index) => {
+        const pnl = Number(item?.pnl) || 0;
+        const tone = pnl > 0 ? "is-win" : pnl < 0 ? "is-loss" : "";
+        return (
+          <div key={index} className={`session-book-row ${tone}`.trim()} role="row">
+            <span role="cell">{item?.odds}</span>
+            <span role="cell" className="session-book-pnl">
+              {pnl > 0 ? "+" : ""}
+              {pnl.toFixed(2)}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 const Session = ({
   oddsData,
   handleBetData,
@@ -55,15 +103,18 @@ const Session = ({
     { pollingInterval: 20000 }
   );
 
-  const [trigger, { data }] = useGetFancyBookMutation();
+  const [trigger, { data, isLoading, reset }] = useGetFancyBookMutation();
+  const [bookSession, setBookSession] = useState("");
 
   const handleOk = () => {
-    setIsModalOpen(!isModalOpen);
+    setIsModalOpen(false);
   };
 
-  const handleShowFancyBook = (fancyId: string) => {
+  const handleShowFancyBook = (fancyId: string, sessionName: string) => {
+    reset(); // never flash the previous session's book
+    setBookSession(sessionName);
     trigger({ matchId: id ?? "", fancyId: fancyId });
-    setIsModalOpen(!isModalOpen);
+    setIsModalOpen(true);
   };
 
   const rows = [...(oddsData || [])].sort(
@@ -112,7 +163,7 @@ const Session = ({
                       <button
                         type="button"
                         className="btn btn-sm fancy-book-btn"
-                        onClick={() => handleShowFancyBook(session?.sid)}>
+                        onClick={() => handleShowFancyBook(session?.sid, session?.nation)}>
                         Book
                       </button>
                     </div>
@@ -176,39 +227,16 @@ const Session = ({
 
       <UcModal
         open={isModalOpen}
-        title="Fancy Book"
+        title={
+          <span className="session-book-heading">
+            <span className="session-book-heading__label">Session book</span>
+            {bookSession ? <span className="session-book-heading__name">{bookSession}</span> : null}
+          </span>
+        }
         onClose={handleOk}
         className="session-book-modal"
         size="sm">
-        <table className="table table-bordered mb-0 session-book-table">
-          <thead>
-            <tr>
-              <th className="text-center">Run</th>
-              <th className="text-center">P&amp;L</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data && data?.data?.length > 0 ? (
-              data.data.map((item: any, index: number) => (
-                <tr key={index}>
-                  <td className="text-center">{item?.odds}</td>
-                  <td
-                    className={`text-center fw-bold ${
-                      item?.pnl > 0 ? "text-success" : "text-danger"
-                    }`}>
-                    {item?.pnl}
-                  </td>
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td className="text-center" colSpan={2}>
-                  No Data Found!
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+        <SessionBookBody loading={isLoading} rows={data?.status ? data?.data ?? [] : []} />
       </UcModal>
     </>
   );

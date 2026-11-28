@@ -1,0 +1,161 @@
+// "Other Events" under the match page markets (MoreEvent.tsx), also used by the
+// classic UI. Colours are unicric tokens with plain fallbacks for the classic UI.
+.more-events {
+  margin-top: 6px;
+
+  .market-title {
+    justify-content: space-between;
+  }
+
+  .more-events__count {
+    min-width: 22px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+  }
+}
+
+.other-events {
+  // Live is red in every theme (the classic UI's gold doesn't read as "live")
+  --other-live: var(--bg-secondary, #e02424);
+  background: var(--bg-table, #fff);
+}
+
+.other-event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--table-border, #e3e3e3);
+  color: var(--text-table, #222);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.12s ease;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--bg-table-row, #f6f6f6);
+    color: var(--text-table, #222);
+  }
+
+  &:active {
+    background: var(--bg-table-row, #f0f0f0);
+  }
+}
+
+// Date / live badge
+.other-event__when {
+  flex: 0 0 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  height: 42px;
+  border-radius: 6px;
+  background: var(--bg-table-row, #f3f3f3);
+  line-height: 1.1;
+  text-align: center;
+
+  .is-live & {
+    background: color-mix(in srgb, var(--other-live) 12%, transparent);
+  }
+}
+
+.other-event__day {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.7;
+}
+
+.other-event__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--other-live);
+}
+
+.other-event__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: other-event-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes other-event-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.other-event__time {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+// Name + league + market tags
+.other-event__info {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.other-event__name {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.other-event__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.other-event__league {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.65;
+}
+
+.other-event__tag {
+  flex: 0 0 auto;
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  opacity: 0.75;
+}
+
+.other-event__go {
+  flex: 0 0 auto;
+  font-size: 12px;
+  opacity: 0.35;
+}

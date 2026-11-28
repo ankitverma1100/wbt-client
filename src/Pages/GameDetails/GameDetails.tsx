@@ -12,13 +12,13 @@ import {
 } from "../../store/service/odds/oddsServices";
 import { useParams } from "react-router-dom";
 import MatchBets from "./MatchBets";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import moment from "moment";
 import {
   useBetPlacedMutation,
   useGetOddsPnlQuery,
 } from "../../store/service/userServices/userServices";
-import UcModal from "../../Common/UcModal";
+import BetResult, { type BetResultInfo } from "./BetResult";
 import { useIsDesktop } from "../../Common/uc/useIsDesktop";
 import { useMatchBetCount } from "./MatchBets";
 import MoreEvent from "./MoreEvent";
@@ -30,8 +30,8 @@ import {
 
 const GameDetails = () => {
   const [showFull, setShowFull] = useState(false);
-  const [show, setShow] = useState<boolean>(false);
-  const [showMsg, setShowMsg] = useState<string>("");
+  const [betResult, setBetResult] = useState<BetResultInfo | null>(null);
+  const closeBetResult = useCallback(() => setBetResult(null), []);
   const [isModalOpen, setisModalOpen] = useState(false);
   const [placeBetData, setPlaceBetData] = useState<any>({
     isFancy: false,
@@ -128,25 +128,27 @@ const GameDetails = () => {
 
   useEffect(() => {
     if (betplaceData) {
+      // Snapshot what was bet before the slip is cleared, for the result toast
+      const bet = {
+        name: placeBetData?.name,
+        mode: placeBetData?.mode,
+        odds: placeBetData?.odds,
+        priceValue: placeBetData?.priceValue,
+        stake: placeBetData?.stake,
+        isFancy: placeBetData?.isFancy,
+        isBack: placeBetData?.isBack,
+      };
       if (betplaceData.status) {
-        setShowMsg("Bet Successful");
+        setBetResult({ ok: true, message: betplaceData.message || "", bet });
         setisModalOpen(false);
-        setShow(true);
-        setTimeout(() => {
-          setShow(false);
-        }, 3000);
         setTimer(0);
         setPlaceBetData({} as any);
         if (amountInputRef.current) {
           amountInputRef.current.value = "";
         }
       } else {
-        setShowMsg(betplaceData.message || "Bet Failed");
-        setShow(true);
+        setBetResult({ ok: false, message: betplaceData.message || "Something went wrong. Please try again.", bet });
         setisModalOpen(false);
-        setTimeout(() => {
-          setShow(false);
-        }, 3000);
         setPlaceBetData({} as any);
         if (amountInputRef.current) {
           amountInputRef.current.value = "";
@@ -278,24 +280,7 @@ const GameDetails = () => {
       </div>
       {!isDesktop ? betSlip : null}
 
-      <UcModal open={show} className="bet-result-modal" size="sm">
-        <div className="text-center">
-          <h3
-            className={`mb-3 ${showMsg === "Bet Successful" ? "text-success" : "text-danger"}`}
-            style={{ fontSize: 18 }}>
-            {showMsg}
-          </h3>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => {
-              setShow(false);
-              setTimer(0);
-            }}>
-            OK
-          </button>
-        </div>
-      </UcModal>
+      <BetResult result={betResult} onClose={closeBetResult} />
     </>
   );
 };

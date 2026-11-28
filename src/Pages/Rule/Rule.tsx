@@ -30,14 +30,7 @@ const Rule = () => {
   return (
     <>
       {open === "1" && <Welcome handleClose={handleClose} />}
-      <ReportCard
-        title="Rules"
-        actions={
-          <Link to="/main/dashboard" className="btn btn-sm btn-outline-light report-back-btn">
-            <i className="fas fa-arrow-left me-1" />
-            Main Menu
-          </Link>
-        }>
+      <ReportCard title="Rules" mainMenu>
       <div className="lang-switch-btn rules-page">
         <div className="">
           <LangSwitch id="hindi-rules-btns" active="hindi" />
@@ -4218,8 +4211,8 @@ const Rule = () => {
             </tbody>
           </table>
         </div>
-        <div className="text-center mt-2">
-          <Link className="btn btn-primary" to="/main/dashboard">
+        <div className="main-menu-pill-wrap mt-3">
+          <Link className="main-menu-pill" to="/main/dashboard">
             Main Menu
           </Link>
         </div>

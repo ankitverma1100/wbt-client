@@ -1,33 +1,17 @@
-import moment from "moment";
-import { useActiveMatchQuery } from "../../../store/service/odds/oddsServices";
-import { Link, useParams } from "react-router-dom";
+import { OtherEventsList, useOtherEvents } from "../../../Pages/GameDetails/MoreEvent";
+import "../../../Pages/GameDetails/moreEvent.scss";
 
+/** Other events under the match page, with the classic UI's dark section heading. */
 const MoreEvent = () => {
-  const { data } = useActiveMatchQuery();
-  const { id } = useParams<{ id: string }>();
+  const matches = useOtherEvents();
+  if (!matches.length) return null;
 
   return (
-    <div className="overflow-hidden">
-      <div className="row other-matchrow">
-        {data?.data?.map((match) => {
-          if (Number(match?.matchId) === Number(id)) return null; // Skip the current match
-          return (
-            <>
-              <div className="col-1">
-                {match?.inPlay ? <span className="green-circle" /> : ""}
-              </div>
-              <div className="col-11 px-2">
-                <Link to={`/main/match-deatils/${match?.matchId}`}>
-                  <h6>{match?.matchName}</h6>
-                  <span className="date">
-                    {moment(match?.openDate).format("MMM DD YYYY HH:mm A")}{" "}
-                  </span>
-                </Link>
-              </div>
-            </>
-          );
-        })}
+    <div className="classic-other-events">
+      <div className="fancybetdiv text-center classic-other-events__title">
+        <h6 className="mb-0">OTHER EVENTS ({matches.length})</h6>
       </div>
+      <OtherEventsList matches={matches} />
     </div>
   );
 };

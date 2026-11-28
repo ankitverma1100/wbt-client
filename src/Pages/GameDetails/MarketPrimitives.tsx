@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
+/** A real price: not missing, empty or 0 (the feed sends 0 / "" when a runner has none). */
+export const hasPrice = (odd: unknown) =>
+  odd !== undefined && odd !== null && odd !== "" && Number(odd) !== 0;
+
 /** Odds box in unicric style; flashes when the odd changes. */
 export const OddCell = ({
   className,
@@ -22,7 +26,7 @@ export const OddCell = ({
     previous.current = odd;
   }, [odd]);
 
-  const hasOdd = odd !== undefined && odd !== null && odd !== "" && Number(odd) !== 0;
+  const hasOdd = hasPrice(odd);
   const clickable = hasOdd && typeof onClick === "function";
 
   return (

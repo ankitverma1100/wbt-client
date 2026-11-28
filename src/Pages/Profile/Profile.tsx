@@ -50,7 +50,7 @@ const Profile = () => {
   const profile = userData?.data;
 
   return (
-    <ReportCard title="Profile">
+    <ReportCard title="Profile" mainMenu>
       <div className="mb-3 report-section">
         <div className="matched-bet-title">Rate Information</div>
         <div className="d-flex align-items-center gap-2 flex-wrap p-2 border border-top-0">

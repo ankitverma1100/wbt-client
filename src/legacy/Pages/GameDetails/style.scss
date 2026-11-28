@@ -430,45 +430,29 @@ body.modal-open {
   }
 }
 
-.other-matchrow {
-  align-items: center;
-  border-top: 1px solid #777;
-  padding-top: 3px;
-}
+// Other events (shared cards from Pages/GameDetails/MoreEvent), classic heading
+.classic-other-events {
+  margin-top: 16px;
 
-.other-matchrow span.green-circle {
-  width: 20px;
-  height: 20px;
-  display: block;
-  border-radius: 50%;
-  margin: 0 auto;
-  background-color: rgb(34, 197, 94);
-  display: inline-block;
-  border-radius: 50%;
-  animation: 1s ease 0s infinite normal none running blink;
-  margin: 0px 10px;
-}
+  .classic-other-events__title {
+    padding: 2px;
+    background: #2a363b;
+    letter-spacing: 1px;
 
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
+    h6 {
+      color: #fff;
+      font-family: "Roboto", sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+    }
   }
-  50% {
-    opacity: 0.2;
+
+  .other-events {
+    border: 1px solid #ddd;
+    border-top: 0;
   }
 }
 
-.other-matchrow h6 {
-  color: #2789ce;
-  font-size: 13px;
-  margin-bottom: 2px;
-}
-.other-matchrow .date {
-  font-weight: 600;
-  font-size: 10px;
-  color: #777;
-}
 .res-table {
   display: block;
   white-space: nowrap;

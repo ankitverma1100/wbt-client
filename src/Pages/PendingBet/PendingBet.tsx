@@ -20,7 +20,7 @@ const PendingBet = () => {
   }, []);
 
   return (
-    <ReportCard title="Pending Bets">
+    <ReportCard title="Pending Bets" mainMenu>
       {SECTIONS.map((section) => {
         const rows =
           ledgerData?.data?.filter((item: any) => item?.marketType === section.marketType) ??

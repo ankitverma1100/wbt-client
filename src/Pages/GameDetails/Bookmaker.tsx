@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BookValue, MarketTitle, OddCell } from "./MarketPrimitives";
+import { BookValue, MarketTitle, OddCell, hasPrice } from "./MarketPrimitives";
 
 interface Props {
   oddsData: BookmakerData[] | undefined;
@@ -128,14 +128,16 @@ const Bookmaker = ({
                 [pnlForMarket[0].selection3]: pnlForMarket[0].pnl3,
               }
             : {};
-          const suspended = bookmaker?.gstatus?.toLowerCase() === "suspended";
+          // No back and no lay price is the same as suspended: show the overlay, not "- -"
+          const noPrices = !hasPrice(bookmaker?.b1) && !hasPrice(bookmaker?.l1);
+          const suspended = bookmaker?.gstatus?.toLowerCase() === "suspended" || noPrices;
           const position = oddsPnlData[parseInt(bookmaker?.sid)] || 0;
 
           return (
             <div
               key={index}
               className={`market-row ${suspended ? "suspended-row" : ""}`.trim()}
-              data-title={suspended ? bookmaker?.gstatus : undefined}>
+              data-title={suspended ? (noPrices ? "SUSPENDED" : bookmaker?.gstatus) : undefined}>
               <div className="market-nation-detail">
                 <span className="market-nation-name">{bookmaker.nation}</span>
                 <BookValue value={position} />

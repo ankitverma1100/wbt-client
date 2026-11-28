@@ -35,7 +35,7 @@ const Statement = () => {
   );
 
   return (
-    <ReportCard title={`Account Statement (${totalEntries})`}>
+    <ReportCard title={`Account Statement (${totalEntries})`} mainMenu>
       <div className="report-form account-statement-form">
         <div className="row row5">
           <div className="col-lg-2 col-md-3 col-6 account-statement-date">

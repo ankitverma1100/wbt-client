@@ -108,11 +108,16 @@ const MatchBets = () => {
           "Amount",
           "Mode",
           "P&L",
-          "Date",
         ]}
         rows={completedBets.map((bet: any, index: number) => (
           <tr key={`completed-${index}`} className={rowTone(bet)}>
-            <td>{bet?.nation}</td>
+            {/* Date sits under the runner name: a separate column ran off phone screens */}
+            <td className="completed-runner">
+              {bet?.nation}
+              <span className="completed-date">
+                {moment(bet?.date).format("D MMM, hh:mm A")}
+              </span>
+            </td>
             <td className="text-end">{bet?.priveValue}</td>
             <td className="text-end">{bet?.rate}</td>
             <td className="text-end">{bet?.declared}</td>
@@ -123,9 +128,6 @@ const MatchBets = () => {
                 Number(bet?.netPnl) < 0 ? "text-danger" : "text-success"
               }`}>
               {bet?.netPnl?.toFixed(2)}
-            </td>
-            <td className="text-end text-nowrap">
-              {moment(bet?.date).format("D/M/YYYY hh:mm:ss A")}
             </td>
           </tr>
         ))}
