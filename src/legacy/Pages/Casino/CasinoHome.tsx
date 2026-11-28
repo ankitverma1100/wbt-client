@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./style.scss";
 import { useCasinoListQuery } from "../../../store/service/userServices/userServices";
+import { getCasinoImageMap } from "../../../Common/casinoImages";
 import {
   AURA_TABS,
   auraGameHref,
@@ -99,6 +100,7 @@ const CasinoHome = () => {
 
   // Tables the API reports as open
   const activeTableIds = data?.data?.map((item) => item.tableId) || [];
+  const apiImages = getCasinoImageMap(data?.data);
 
   return (
     <div className="container-fluid p-2 casino-home">
@@ -108,7 +110,8 @@ const CasinoHome = () => {
           {LIVE_CASINOS.map((casino) => (
             <CasinoTile
               key={casino.id}
-              img={casino.img}
+              img={apiImages.get(casino.id) || casino.img}
+              fallback={casino.img}
               name={casino.name}
               shape="square"
               disabled={!activeTableIds.includes(casino.id)}

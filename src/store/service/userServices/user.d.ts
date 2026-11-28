@@ -229,6 +229,7 @@ interface Casino {
   tableId: string | number | readonly string[] | undefined;
   name: string;
   image: string;
+  casinoImage?: string;
   id: string;
 }
 
@@ -584,5 +585,6 @@ interface Casino {
   tableId: string | number | readonly string[] | undefined;
   name: string;
   image: string;
+  casinoImage?: string;
   id: string;
 }

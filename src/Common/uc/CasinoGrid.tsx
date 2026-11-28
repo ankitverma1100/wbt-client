@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useCasinoListQuery } from "../../store/service/userServices/userServices";
+import { getCasinoImageMap } from "../casinoImages";
 
 export const LIVE_CASINOS = [
   { id: "54", img: "/img/54.jpeg", name: "Andar Bahar" },
@@ -19,18 +20,24 @@ export const VIRTUAL_CASINOS = [
 
 interface CardProps {
   img: string;
+  /** Our own picture, shown underneath in case `img` (from the API) fails to load */
+  fallback?: string;
   name: string;
   disabled?: boolean;
   onClick?: () => void;
 }
 
-const CasinoCard = ({ img, name, disabled, onClick }: CardProps) => (
+const CasinoCard = ({ img, fallback, name, disabled, onClick }: CardProps) => (
   <div
     className={`casino-list-item ${disabled ? "casino-list-item-disabled" : ""}`.trim()}
     onClick={disabled ? undefined : onClick}>
     <div
       className="casino-list-item-banner"
-      style={{ backgroundImage: `url("${img}")` }}
+      style={{
+        // Layered: a broken API picture leaves the fallback visible
+        backgroundImage:
+          fallback && fallback !== img ? `url("${img}"), url("${fallback}")` : `url("${img}")`,
+      }}
     />
     <div className="casino-list-name">{name}</div>
   </div>
@@ -41,13 +48,15 @@ export const LiveCasinoList = () => {
   const nav = useNavigate();
   const { data } = useCasinoListQuery();
   const activeTableIds = data?.data?.map((item: any) => item.tableId) || [];
+  const apiImages = getCasinoImageMap(data?.data);
 
   return (
     <div className="casino-list">
       {LIVE_CASINOS.map((casino) => (
         <CasinoCard
           key={casino.id}
-          img={casino.img}
+          img={apiImages.get(casino.id) || casino.img}
+          fallback={casino.img}
           name={casino.name}
           disabled={!activeTableIds.includes(casino.id)}
           onClick={() => nav(`/main/casino/${casino.id}`)}

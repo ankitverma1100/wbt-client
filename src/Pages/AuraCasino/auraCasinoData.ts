@@ -18,7 +18,7 @@ export const AURA_CASINO_URL = String(env.VITE_AURA_CASINO_URL || "https://aurag
   .replace(/\/+$/, "");
 export const AURA_OPERATOR_ID = String(env.VITE_AURA_OPERATOR_ID || "9689").trim();
 // Aura routes wallet callbacks by this namespace prefix on our token.
-export const AURA_TOKEN_PREFIX = String(env.VITE_AURA_TOKEN_PREFIX || "ant99-").trim();
+export const AURA_TOKEN_PREFIX = String(env.VITE_AURA_TOKEN_PREFIX || "ant999-").trim();
 
 // 1 Aura point = this many rupees; shown in the pre-lobby agreement (AuraNotice.tsx).
 export const AURA_POINT_MULTIPLIER = 3;
