@@ -59,3 +59,32 @@ export const BookValue = ({
     </span>
   );
 };
+
+/**
+ * unicric7 market title bar: name on the left, a bordered − / + button on the
+ * right that collapses the market (vendor .market-section-collapsed hides
+ * everything but the title).
+ */
+export const MarketTitle = ({
+  title,
+  collapsed,
+  onToggle,
+}: {
+  title: string;
+  collapsed: boolean;
+  onToggle: () => void;
+}) => (
+  <div className="market-title">
+    <span>{title}</span>
+    <div className="market-title-actions">
+      <button
+        type="button"
+        className="market-collapse-button"
+        aria-expanded={!collapsed}
+        aria-label={collapsed ? "Expand market" : "Collapse market"}
+        onClick={onToggle}>
+        {collapsed ? "+" : "\u2212"}
+      </button>
+    </div>
+  </div>
+);

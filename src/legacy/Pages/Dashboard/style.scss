@@ -1,0 +1,30 @@
+// Menu items without artwork (Aviator, Change Theme): a round icon badge the same
+// size as the 112px menu images (.menu-list-item img in App.scss).
+.menu-list-item .menu-icon-badge {
+  display: grid; // own line, so the label sits underneath like the images
+  margin: 0 auto;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  max-width: 100%;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 48px;
+  box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.35);
+
+  svg {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+  }
+}
+
+.menu-list-item .menu-icon-badge--aviator {
+  background: radial-gradient(circle at 30% 25%, #ff5a5f, #c8102e 70%);
+
+  svg {
+    transform: rotate(-30deg);
+  }
+}
+
+.menu-list-item .menu-icon-badge--theme {
+  background: conic-gradient(from 200deg, #f03e3e, #f59f00, #37b24d, #1c7ed6, #ae3ec9, #f03e3e);
+}

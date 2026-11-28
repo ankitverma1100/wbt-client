@@ -162,3 +162,10 @@
   font-size: 13px;
   letter-spacing: 0.06em;
 }
+
+// unicric7 market title bars are 37px tall (their Cashout button sets the
+// height). We have no Cashout, so hold the same height and centre the row.
+.detail-page-container .market-title {
+  min-height: 37px;
+  align-items: center;
+}

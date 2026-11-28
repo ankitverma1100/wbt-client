@@ -40,3 +40,13 @@ export function applyThemePreset(value?: string | null): string {
   document.documentElement.dataset.theme = theme;
   return theme;
 }
+
+// ---- Theme page preview -----------------------------------------------------------
+/** ?preview-theme=<id> is set by the Theme page's preview iframe. */
+export const PREVIEW_THEME_PARAM = "preview-theme";
+
+/** Theme to boot the new UI with: the preview param if present, else the site default. */
+export function getBootThemePreset(siteDefault?: string | null): string {
+  const preview = new URLSearchParams(window.location.search).get(PREVIEW_THEME_PARAM);
+  return resolveThemePreset(preview || siteDefault);
+}

@@ -9,10 +9,11 @@ import "./uc/vendor/theme.css";
 import "./uc/global.css";
 import "./uc/login.css";
 import App from "./App.tsx";
-import { applyThemePreset } from "./uc/theme";
+import { applyThemePreset, getBootThemePreset } from "./uc/theme";
 import { themeName } from "./Pages/CasinoDetails/Constant";
 
-applyThemePreset(themeName);
+// Player's pick from the Theme page (cookie) wins over the site default.
+applyThemePreset(getBootThemePreset(themeName));
 import { Provider } from "react-redux";
 import { store } from "./store/store.ts";
 import { Slide, ToastContainer } from "react-toastify";

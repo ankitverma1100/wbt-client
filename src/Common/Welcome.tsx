@@ -1,3 +1,6 @@
+import "./noticeSheet.scss";
+// SVG icons (not Font Awesome CSS) so the sheet also renders in the classic UI
+import { FaLock, FaShieldAlt, FaTimes } from "react-icons/fa";
 interface Props {
   handleClose: () => void;
 }
@@ -30,19 +33,19 @@ const Welcome = ({ handleClose }: Props) => {
             className="notice-sheet-close"
             aria-label="Close"
             onClick={handleClose}>
-            <i className="fas fa-times" />
+            <FaTimes aria-hidden="true" />
           </button>
 
           <div className="notice-sheet-hero">
             <span className="notice-sheet-icon" aria-hidden="true">
-              <i className="fas fa-shield-alt" />
+              <FaShieldAlt />
             </span>
             <h2 id="notice-sheet-title">
               Welcome to <span className="text-capitalize">{name}</span>
             </h2>
             <p>Please check the site name before you log in.</p>
             <span className="notice-sheet-badge">
-              <i className="fas fa-lock" aria-hidden="true" />
+              <FaLock aria-hidden="true" />
               Official site: {brand}
             </span>
           </div>

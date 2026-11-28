@@ -1,33 +1,22 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { isAntPro } from "../../Pages/CasinoDetails/Constant";
 import {
   useGetMessageQuery,
   useLogOutMutation,
 } from "../../store/service/userServices/userServices";
-import { setUiMode } from "../../uiMode";
 import { ACCOUNT_ITEMS, NAV_ITEMS } from "./navItems";
 import ThemedLogo from "../../Common/uc/ThemedLogo";
 import MenuStrip from "./MenuStrip";
 import LatestEvents from "./LatestEvents";
 import HeaderSearch from "./HeaderSearch";
+import { getPanelName } from "../../Common/panelName";
 import "./style.scss";
 
 interface Props {
   onMenuClick: () => void;
   userBalance?: { balance?: number; liability?: number };
 }
-
-/**
- * Panel the header ticker message belongs to: the site's registrable domain
- * (e.g. "antpro.co"). /message/get-message returns 400 without it. Localhost
- * falls back to antpro.co so the dev server shows the live message.
- */
-const getPanelName = () => {
-  const host = window.location.hostname;
-  if (!host || host === "localhost" || /^[\d.]+$/.test(host)) return "antpro.co";
-  return host.split(".").slice(-2).join(".");
-};
 
 const formatAmount = (value?: number) =>
   Number.isFinite(Number(value)) ? Number(value).toFixed(2) : "0.00";
@@ -72,12 +61,9 @@ const AccountMenu = ({
           </li>
         ))}
         <li>
-          <button
-            type="button"
-            className="dropdown-item"
-            onClick={() => setUiMode("classic")}>
+          <Link className="dropdown-item" to="/main/theme" onClick={onNavigate}>
             Change Theme
-          </button>
+          </Link>
         </li>
         <li>
           <hr className="dropdown-divider" />
@@ -94,6 +80,9 @@ const AccountMenu = ({
 
 const Header = ({ onMenuClick, userBalance }: Props) => {
   const nav = useNavigate();
+  const { pathname } = useLocation();
+  // unicric7 match pages: 🏠 instead of ☰ and no event / section strips
+  const isMatchPage = pathname.startsWith("/main/match-deatils/");
   const [logOut] = useLogOutMutation();
   const { data: messageData } = useGetMessageQuery({ panelName: getPanelName() }, {});
   const [menuOpen, setMenuOpen] = useState(false);
@@ -147,16 +136,25 @@ const Header = ({ onMenuClick, userBalance }: Props) => {
     <section className="header">
       <div className="header-top">
         <div className="logo-header">
-          <a
-            className="d-xl-none"
-            href="#"
-            aria-label="Open menu"
-            onClick={(event) => {
-              event.preventDefault();
-              onMenuClick();
-            }}>
-            <i className="fas fa-bars me-2" />
-          </a>
+          {isMatchPage ? (
+            <Link
+              className="d-xl-none match-detail-mobile-home-link"
+              to="/main/dashboard"
+              aria-label="Home">
+              <i className="fas fa-home me-1" />
+            </Link>
+          ) : (
+            <a
+              className="d-xl-none"
+              href="#"
+              aria-label="Open menu"
+              onClick={(event) => {
+                event.preventDefault();
+                onMenuClick();
+              }}>
+              <i className="fas fa-bars me-2" />
+            </a>
+          )}
           <Link to="/main/dashboard">
             <ThemedLogo isAntPro={isAntPro} />
           </Link>
@@ -208,8 +206,12 @@ const Header = ({ onMenuClick, userBalance }: Props) => {
         </div>
       </div>
 
-      <LatestEvents />
-      <MenuStrip />
+      {isMatchPage ? null : (
+        <>
+          <LatestEvents />
+          <MenuStrip />
+        </>
+      )}
 
       <div className="header-bottom d-none d-xl-block">
         <nav className="navbar navbar-expand">

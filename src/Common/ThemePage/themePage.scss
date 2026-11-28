@@ -1,0 +1,284 @@
+// Theme page (ThemePage.tsx). Works in both UIs: unicric tokens first, then the
+// classic UI's --header-bg, then fixed fallbacks.
+.theme-page {
+  --tp-bar: var(--bg-primary, var(--header-bg, #7d5c0e));
+  --tp-bar-text: var(--text-primary, #fff);
+  --tp-accent: var(--bg-secondary, var(--header-bg, #7d5c0e));
+  --tp-accent-text: var(--text-secondary, #fff);
+  --tp-page: var(--bg-body, #f4f4f4);
+  --tp-text: var(--text-body, #18181b);
+  --tp-muted: color-mix(in srgb, var(--tp-text) 60%, transparent);
+  --tp-success: var(--text-success, #2b8a3e);
+  --tp-phone-w: 270px; // shown width of the phone screen
+  // shown height of the phone screen: fills what the bar, switcher and button leave
+  --tp-phone-h: clamp(360px, calc(100dvh - 250px), 680px);
+  --tp-scale: calc(270 / 375); // 375px-wide page squeezed into 270px
+
+  // Full screen over the site header / menus, like JoshExch's theme page.
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--tp-page);
+  color: var(--tp-text);
+  font-family: inherit;
+
+  button {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--tp-accent);
+    outline-offset: 2px;
+  }
+}
+
+// Like JoshExch: round close button on the left, title next to it.
+.theme-page__bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: calc(52px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 10px 0;
+  background: var(--tp-bar);
+  color: var(--tp-bar-text);
+
+  h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: inherit;
+  }
+}
+
+.theme-page__close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+  font-size: 17px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.26);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+.theme-page__body {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px 16px;
+}
+
+// ---- ‹ name › -----------------------------------------------------------------
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.theme-switcher__arrow {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--tp-text) 18%, transparent);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tp-text);
+  font-size: 15px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+.theme-switcher__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+}
+
+.theme-switcher__name {
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.theme-switcher__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--tp-muted);
+
+  .is-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    color: var(--tp-success);
+  }
+}
+
+.theme-switcher__count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+// ---- Phone preview ---------------------------------------------------------------
+.theme-phone {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 22px 9px 14px;
+  border-radius: 34px;
+  background: #111;
+  box-shadow:
+    0 0 0 1px #2b2b2b,
+    0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.theme-phone__notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 64px;
+  height: 6px;
+  border-radius: 3px;
+  background: #2a2a2a;
+  transform: translateX(-50%);
+}
+
+.theme-phone__screen {
+  position: relative;
+  width: var(--tp-phone-w);
+  height: var(--tp-phone-h);
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 20px;
+  background: #fff;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Box with the scaled size of the iframe, so the screen scrolls the right amount
+.theme-phone__canvas {
+  width: var(--tp-phone-w);
+  height: calc(1600px * var(--tp-scale));
+  overflow: hidden;
+
+  iframe {
+    display: block;
+    width: 375px;
+    height: 1600px;
+    border: 0;
+    pointer-events: none; // look, don't touch: the screen scrolls instead
+    transform: scale(var(--tp-scale));
+    transform-origin: 0 0;
+  }
+}
+
+.theme-phone__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.theme-phone__spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid color-mix(in srgb, var(--tp-accent) 25%, transparent);
+  border-top-color: var(--tp-accent);
+  border-radius: 50%;
+  animation: theme-spin 0.8s linear infinite;
+}
+
+@keyframes theme-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ---- Footer ----------------------------------------------------------------------
+.theme-page__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: var(--tp-page);
+  box-shadow: 0 -1px 0 color-mix(in srgb, var(--tp-text) 10%, transparent);
+}
+
+.theme-page__apply {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: 46px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 8px;
+  background: var(--tp-accent);
+  color: var(--tp-accent-text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+
+  &:active:not(:disabled) {
+    filter: brightness(0.92);
+  }
+
+  &:disabled {
+    background: color-mix(in srgb, var(--tp-text) 12%, transparent);
+    color: var(--tp-muted);
+    cursor: default;
+  }
+}
+
+@media (min-width: 768px) {
+  .theme-page {
+    --tp-phone-w: 300px;
+    --tp-scale: calc(300 / 375);
+  }
+}

@@ -1,6 +1,5 @@
 import { isAntPro } from "../../../Pages/CasinoDetails/Constant";
 import { useLogOutMutation } from "../../../store/service/userServices/userServices";
-import { setUiMode } from "../../../uiMode";
 import "./style.scss";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -92,12 +91,7 @@ const Header = ({ onClose, userBalance }: Props) => {
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="#"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setUiMode("new");
-                    }}>
+                  <Link to="/main/theme">
                     <span className="menu-name">Change Theme</span>
                   </Link>
                 </li>

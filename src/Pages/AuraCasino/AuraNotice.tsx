@@ -1,9 +1,12 @@
+import "../../Common/noticeSheet.scss";
 import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
+// SVG icons (not Font Awesome CSS) so the sheet also renders in the classic UI
+import { FaCoins, FaDharmachakra, FaTimes } from "react-icons/fa";
 import { AURA_POINT_MULTIPLIER } from "./auraCasinoData";
 
 const x = AURA_POINT_MULTIPLIER;
-const SAMPLE_BET = 10;
+const SAMPLE_BET = 100;
 const SAMPLE_VALUE = SAMPLE_BET * x;
 
 /**
@@ -37,19 +40,19 @@ const AuraNoticeGate = ({ children }: { children: ReactNode }) => {
         <div className="notice-sheet-panel">
           <span className="notice-sheet-handle" aria-hidden="true" />
           <button type="button" className="notice-sheet-close" aria-label="Close" onClick={decline}>
-            <i className="fas fa-times" />
+            <FaTimes aria-hidden="true" />
           </button>
 
           <div className="notice-sheet-hero">
             <span className="notice-sheet-icon" aria-hidden="true">
-              <i className="fas fa-dharmachakra" />
+              <FaDharmachakra />
             </span>
             <h2 id="aura-notice-title">
               Do you agree? <span lang="hi">(क्या आप सहमत हैं?)</span>
             </h2>
             <p>Please read carefully before playing.</p>
             <span className="notice-sheet-badge notice-sheet-badge--warn">
-              <i className="fas fa-coins" aria-hidden="true" />1 Point = ₹{x} &middot; ₹{SAMPLE_BET} bet = ₹
+              <FaCoins aria-hidden="true" />1 Point = ₹{x} &middot; ₹{SAMPLE_BET} bet = ₹
               {SAMPLE_VALUE}
             </span>
           </div>

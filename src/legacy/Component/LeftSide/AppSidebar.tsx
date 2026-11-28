@@ -1,6 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
 import "./leftside.scss";
-import { setUiMode } from "../../../uiMode";
 import { useLogOutMutation } from "../../../store/service/userServices/userServices";
 
 interface Props {
@@ -348,11 +347,8 @@ const AppSidebar = ({ visible, onClose }: Props) => {
                 <li className="menu__item borderBottom">
                   <Link
                     className="menu__link"
-                    to="#"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setUiMode("new");
-                    }}>
+                    to="/main/theme"
+                    onClick={onClose}>
                     Change Theme
                   </Link>
                 </li>

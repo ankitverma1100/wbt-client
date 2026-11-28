@@ -90,3 +90,132 @@
     min-height: 150px;
   }
 }
+
+// ---- Casino page (CasinoHome.tsx): 3-up grid on phones -----------------------
+.casino-home {
+  --casino-accent: var(--header-bg, rgb(123, 124, 127));
+}
+
+.casino-section + .casino-section {
+  margin-top: 16px;
+}
+
+.casino-section-title {
+  margin-top: 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.casino-filter {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Soft tint: unselected chips are a light wash of the theme colour with
+// theme-coloured text; the selected chip is solid. Follows --header-bg
+// (gold by default, green for nsgpro).
+.casino-filter-chip {
+  flex: 0 0 auto;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #ebe2cf; // fallback for browsers without color-mix
+  background: color-mix(in srgb, var(--casino-accent) 18%, #fff);
+  color: var(--casino-accent);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+
+  &.active {
+    background: var(--casino-accent);
+    color: #fff;
+  }
+
+  // No ring after a tap; a theme-coloured ring for keyboard focus only
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--casino-accent);
+    outline-offset: 2px;
+  }
+}
+
+// Phones: always 3 per row; wider screens fit as many ~150px cards as possible.
+.casino-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+}
+
+.casino-tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #222;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 18%);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  &--square img {
+    aspect-ratio: 1;
+  }
+
+  // Aura thumbnails are portrait with the name printed near the bottom
+  &--portrait img {
+    aspect-ratio: 98 / 114;
+  }
+
+  &.is-disabled {
+    cursor: not-allowed;
+    filter: grayscale(1);
+    opacity: 0.55;
+
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+.casino-tile-name {
+  padding: 4px 4px 5px;
+  background: rgb(0 0 0 / 82%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

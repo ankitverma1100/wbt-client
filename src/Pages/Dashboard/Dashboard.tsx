@@ -3,7 +3,6 @@ import MatchTable from "../../Common/uc/MatchTable";
 import { useActiveMatches } from "../../Common/uc/useActiveMatches";
 import { LiveCasinoList } from "../../Common/uc/CasinoGrid";
 import AuraGameGrid from "../AuraCasino/AuraGameGrid";
-import { setUiMode } from "../../uiMode";
 
 // Most-used first. Rendered with the unicric sports-tab markup (icons show below xl).
 const QUICK_LINKS = [
@@ -32,14 +31,14 @@ const Dashboard = () => {
             </Link>
           </li>
         ))}
-        {/* Same action as "Change Theme" in the account menu: switch to the classic UI */}
+        {/* Same page as "Change Theme" in the account menu */}
         <li className="nav-item">
-          <button type="button" className="nav-link" onClick={() => setUiMode("classic")}>
+          <Link to="/main/theme" className="nav-link">
             <div className="d-xl-none">
               <i className="fas fa-palette" />
             </div>
             <span>Theme</span>
-          </button>
+          </Link>
         </li>
       </ul>
 

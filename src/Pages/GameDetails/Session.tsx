@@ -4,7 +4,7 @@ import {
   useGetFancyBookMutation,
 } from "../../store/service/userServices/userServices";
 import UcModal from "../../Common/UcModal";
-import { OddCell } from "./MarketPrimitives";
+import { MarketTitle, OddCell } from "./MarketPrimitives";
 import { useState } from "react";
 
 interface Fancy2 {
@@ -45,6 +45,7 @@ const Session = ({
   minMax,
 }: OddsData) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   const { id } = useParams() as { id: string };
   const { data: activeSession } = useGetActiveSessionDataQuery(
@@ -72,10 +73,15 @@ const Session = ({
   return (
     <>
       {rows.length ? (
-        <div className="game-market market-6 ant-fancy-market">
-          <div className="market-title">
-            <span>Session</span>
-          </div>
+        <div
+          className={`game-market market-6 ant-fancy-market${
+            collapsed ? " market-section-collapsed" : ""
+          }`}>
+          <MarketTitle
+            title="Session"
+            collapsed={collapsed}
+            onToggle={() => setCollapsed((value) => !value)}
+          />
           <div className="market-header">
             <div className="market-nation-detail" />
             <div className="market-odd-box lay">

@@ -219,17 +219,6 @@ const GameDetails = () => {
                 Matched Bet ({matchBetCount})
               </button>
             </li>
-            <li className="nav-item">
-              <button
-                type="button"
-                className={`nav-link ${mobileTab === "odds" && showTv ? "active" : ""}`.trim()}
-                onClick={() => {
-                  setMobileTab("odds");
-                  setShowTv(!showTv);
-                }}>
-                <i className="fas fa-tv" />
-              </button>
-            </li>
           </ul>
 
           <div className={mobileTab === "odds" ? "w-100" : "d-none d-xl-block w-100"}>

@@ -1,0 +1,239 @@
+// Notice sheets (Common/Welcome.tsx, AuraCasino/AuraNotice.tsx).
+// Bottom sheet on phones, centred card from 576px up. Imported by the components
+// so it works in both UIs: colours use the new UI's unicric tokens and fall back
+// to the classic UI's --header-bg.
+.notice-sheet {
+  --ns-bg: var(--bg-table, #fff);
+  --ns-text: var(--text-table, #222);
+  --ns-row: var(--bg-table-row, #f5f5f5);
+  --ns-border: var(--table-border, #ddd);
+  --ns-accent: var(--bg-secondary, var(--header-bg, #7d5c0e));
+  --ns-on-accent: var(--text-secondary, #fff);
+  --ns-success: var(--text-success, #2b8a3e);
+
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+
+  .notice-sheet-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: 88vh;
+    max-height: 88dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+    background-color: var(--ns-bg);
+    color: var(--ns-text);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 32px rgb(0 0 0 / 25%);
+    animation: notice-sheet-up 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  .notice-sheet-handle {
+    width: 40px;
+    height: 4px;
+    margin: 8px auto 0;
+    border-radius: 2px;
+    background-color: var(--ns-border);
+    flex-shrink: 0;
+  }
+
+  .notice-sheet-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    font-size: 15px;
+    color: var(--ns-text);
+    background-color: var(--ns-row);
+  }
+
+  .notice-sheet-hero {
+    padding: 14px 20px 12px;
+    text-align: center;
+    flex-shrink: 0;
+
+    h2 {
+      margin: 10px 0 2px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      opacity: 0.75;
+    }
+  }
+
+  .notice-sheet-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    font-size: 24px;
+    color: var(--ns-accent);
+    background-color: var(--ns-row);
+    background-color: color-mix(in srgb, var(--ns-accent) 12%, transparent);
+  }
+
+  .notice-sheet-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    word-break: break-all;
+    color: var(--ns-success);
+    background-color: color-mix(in srgb, var(--ns-success) 12%, transparent);
+  }
+
+  .notice-sheet-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 16px 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .notice-sheet-note {
+    padding: 12px 14px;
+    border: 1px solid var(--ns-border);
+    border-radius: 12px;
+    background-color: var(--ns-row);
+
+    h3 {
+      margin: 6px 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+  }
+
+  .notice-sheet-lang {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--ns-on-accent);
+    background-color: var(--ns-accent);
+  }
+
+  .notice-sheet-footer {
+    padding: 10px 16px 14px;
+    border-top: 1px solid var(--ns-border);
+    flex-shrink: 0;
+  }
+
+  .notice-sheet-cta {
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ns-on-accent);
+    background-color: var(--ns-accent);
+    transition: filter 0.15s;
+
+    &:active {
+      filter: brightness(0.9);
+    }
+  }
+
+  .notice-sheet-note ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    list-style: disc;
+
+    li {
+      list-style: inherit; // a global `li { list-style: none }` reset hides the bullets
+      margin-bottom: 4px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+
+  .notice-sheet-badge--warn {
+    color: #a85d00;
+    background-color: color-mix(in srgb, #f59f00 16%, transparent);
+  }
+
+  .notice-sheet-actions {
+    display: flex;
+    gap: 10px;
+
+    .notice-sheet-cta {
+      flex: 1;
+    }
+  }
+
+  .notice-sheet-cta--secondary {
+    color: var(--ns-text);
+    background-color: transparent;
+    border: 1px solid var(--ns-border);
+  }
+
+  @media (min-width: 576px) {
+    align-items: center;
+    padding: 16px;
+
+    .notice-sheet-panel {
+      max-width: 440px;
+      max-height: 85vh;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgb(0 0 0 / 30%);
+      animation-name: notice-sheet-pop;
+    }
+
+    .notice-sheet-handle {
+      display: none;
+    }
+
+    .notice-sheet-hero {
+      padding-top: 22px;
+    }
+  }
+}
+
+@keyframes notice-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes notice-sheet-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-sheet .notice-sheet-panel {
+    animation: none;
+  }
+}

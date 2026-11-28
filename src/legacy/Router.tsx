@@ -23,6 +23,8 @@ const Freegames = lazy(() => import("./Pages/Freegames/Freegames"));
 const CasinoMainPage = lazy(
   () => import("./Pages/CasinoDetails/CasinoMainPage")
 );
+const AuraCasinoGame = lazy(() => import("./Pages/AuraCasino/AuraCasinoGame"));
+const ThemePage = lazy(() => import("../Common/ThemePage/ThemePage"));
 
 /**
  * Wraps a lazy-loaded component in Suspense with a Loder fallback
@@ -81,6 +83,10 @@ export const router = createBrowserRouter([
         element: withLoader(Changepassword),
       },
       {
+        path: "theme",
+        element: withLoader(ThemePage),
+      },
+      {
         path: "rules",
         element: withLoader(Rule),
       },
@@ -99,6 +105,10 @@ export const router = createBrowserRouter([
       {
         path: "casino/:id",
         element: <CasinoMainPage />,
+      },
+      {
+        path: "aura-casino/:gameId",
+        element: withLoader(AuraCasinoGame),
       },
     ],
   },

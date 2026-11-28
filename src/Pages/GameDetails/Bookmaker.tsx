@@ -1,4 +1,5 @@
-import { BookValue, OddCell } from "./MarketPrimitives";
+import { useState } from "react";
+import { BookValue, MarketTitle, OddCell } from "./MarketPrimitives";
 
 interface Props {
   oddsData: BookmakerData[] | undefined;
@@ -28,6 +29,7 @@ const Bookmaker = ({
   minMax,
   title,
 }: Props) => {
+  const [collapsed, setCollapsed] = useState(false);
   const filteredBookData = (oddsData || []).filter(Boolean);
   const processedBookData = [...filteredBookData];
 
@@ -92,10 +94,15 @@ const Bookmaker = ({
   if (!rows.length) return null;
 
   return (
-    <div className="game-market market-2 ant-market bookmaker-market-table">
-      <div className="market-title">
-        <span>{title}</span>
-      </div>
+    <div
+      className={`game-market market-2 ant-market bookmaker-market-table${
+        collapsed ? " market-section-collapsed" : ""
+      }`}>
+      <MarketTitle
+        title={title}
+        collapsed={collapsed}
+        onToggle={() => setCollapsed((value) => !value)}
+      />
       <div className="market-header">
         <div className="market-nation-detail">
           <span className="market-nation-name">
