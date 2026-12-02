@@ -11,7 +11,7 @@ const TvSection = ({ showFull, showTv }: Props) => {
 
   const { data: tvScoreData } = useGetTvScoreDataQuery({ matchId: id ?? "" });
   const tvUrl =
-    window.location.hostname === "wbt247.com"
+    window.location.hostname.includes("wbt247.com")
       ? `https://mis3.sqmr.xyz/embed/${encodeURIComponent(id ?? "")}`
       : tvScoreData?.data?.tvUrl;
 
