@@ -10,6 +10,10 @@ const TvSection = ({ showFull, showTv }: Props) => {
   const { id } = useParams();
 
   const { data: tvScoreData } = useGetTvScoreDataQuery({ matchId: id ?? "" });
+  const tvUrl =
+    window.location.hostname === "wbt247.com"
+      ? `https://mis3.sqmr.xyz/embed/${encodeURIComponent(id ?? "")}`
+      : tvScoreData?.data?.tvUrl;
 
   return (
     <>
@@ -20,7 +24,7 @@ const TvSection = ({ showFull, showTv }: Props) => {
           title="tv-live-match-container"
           height={"200px"}
           style={{ marginBottom: "-9px" }}
-          src={tvScoreData?.data?.tvUrl}
+          src={tvUrl}
         />
       )}
       <iframe
