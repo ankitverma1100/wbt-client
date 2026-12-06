@@ -6,6 +6,7 @@ import ResulTModalContent3Card from "./ResulTModalContent3Card";
 import AndarBharResult from "./AndarBharResult";
 import AAAResult from "./AAAResult";
 import DRAGONRules from "./DRAGONRules";
+import AdditionalCasinoResult from "./AdditionalCasinoResult";
 
 const ResultModalContainer = ({ mid, tableId, open, setOpen }: any) => {
   const { id } = useParams();
@@ -51,6 +52,9 @@ const ResultModalContainer = ({ mid, tableId, open, setOpen }: any) => {
             )}
             {(id === "56" || id === "55" || id === "53") && data?.data && (
               <AAAResult id={id} result={data?.data} />
+            )}
+            {["58", "59", "70"].includes(id || "") && data?.data && (
+              <AdditionalCasinoResult gameId={id || ""} result={data.data} />
             )}
             {/* {id === "61" && data?.data && (
               <DTLResult id={id} result={data?.data} />

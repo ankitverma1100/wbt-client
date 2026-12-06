@@ -13,6 +13,7 @@ const PendingBet = lazy(() => import("./Pages/PendingBet/PendingBet"));
 const Dashboard = lazy(() => import("./Pages/Dashboard/Dashboard"));
 const Inplay = lazy(() => import("./Pages/Inplay/Inplay"));
 const CasinoHome = lazy(() => import("./Pages/Casino/CasinoHome"));
+const AuraCasino = lazy(() => import("./Pages/AuraCasino/AuraCasinoPage"));
 const Profile = lazy(() => import("./Pages/Profile/Profile"));
 const Statement = lazy(() => import("./Pages/Statement/Statement"));
 const Ledger = lazy(() => import("./Pages/Ledger/Ledger"));
@@ -76,6 +77,18 @@ export const router = createBrowserRouter([
       {
         path: "casino",
         element: withLoader(CasinoHome),
+      },
+      {
+        path: "aura-casino",
+        element: withLoader(AuraCasino),
+      },
+      {
+        path: "aura-casino/:category/:gameId",
+        element: withLoader(AuraCasino),
+      },
+      {
+        path: "aura-casino/lobby",
+        element: withLoader(AuraCasino),
       },
 
       /* ===============================

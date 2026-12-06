@@ -18,6 +18,7 @@ import { useGetCasinoMyBetQuery } from "../../store/service/userServices/userSer
 import TeenOneDay from "./TeenOneDay/TeenOneDay";
 import DT2 from "./DT2/DT2";
 import CasinoBetModal from "./CasinoBetModal";
+import AdditionalCasinoMarkets from "./AdditionalCasinoMarkets";
 
 const CasinoMainPage = () => {
   const betSectionRef = useRef<HTMLDivElement>(null);
@@ -84,7 +85,7 @@ const CasinoMainPage = () => {
 
   return (
     <>
-      <Row justify={"center"} className="gx-mt-2 gx-mb-2 main_casino_row">
+      <Row justify={"center"} className={`gx-mt-2 gx-mb-2 main_casino_row ${["58", "59", "70"].includes(id) ? "extra-casino-page" : ""}`}>
         <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
           <CasinoHead t1={t1} />
           <VideoSection
@@ -168,6 +169,15 @@ const CasinoMainPage = () => {
               scrollToBet={betSectionRef}
               setTimer={setTimer}
               setIsBetModal={setIsBetModal}
+            />
+          )}
+          {["58", "59", "70"].includes(id) && (
+            <AdditionalCasinoMarkets
+              gameId={id}
+              odds={odds}
+              setBetState={setBetState}
+              setIsBetModal={setIsBetModal}
+              setTimer={setTimer}
             />
           )}
 

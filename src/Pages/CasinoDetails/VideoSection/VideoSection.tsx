@@ -4,11 +4,13 @@ import AAACard from "./AAACard";
 import TeenCard from "./TeenCard";
 import DT20Card from "./DT20Card";
 import AndarBaharCardOnVideo from "./AndarBaharCardOnVideo";
-import CardComp from "./CardComp";
 import OneDayCard from "./OneDayCard";
+import LiveCasinoCards from "./LiveCasinoCards";
+import FlipClock from "./FlipClock";
 
 const VideoSection = ({ t1, t3, t2, time }: any) => {
   const { id } = useParams();
+  const isExtraGame = ["58", "59", "70"].includes(String(id));
 
   // Safe fallbacks to avoid "cannot destructure of undefined" in children
   const safeT1 = (t1 ?? {}) as any;
@@ -26,6 +28,8 @@ const VideoSection = ({ t1, t3, t2, time }: any) => {
     "57": "3031",
     "54": "3053",
     "60": "3053",
+    "58": "3051",
+    "59": "3052",
   };
 
   return (
@@ -33,11 +37,11 @@ const VideoSection = ({ t1, t3, t2, time }: any) => {
       bordered={true}
       className="casino-video-card gx-text-white p-0 gx-my-0 ant-space-align-center gx-position-relative">
       <div className="casino-video-frame">
-        <iframe
-          title=" "
+        {!isExtraGame && videoData[id as string] ? <iframe
+          title="Casino TV"
           className="gx-w-100"
-          src={`https://casino.loki7exch.com/route/?id=${videoData?.[id as string]}`}
-        />
+          src={`https://casino.loki7exch.com/route/?id=${videoData[id as string]}`}
+        /> : <div className="casino-video-missing">Live video is unavailable for this game.</div>}
       </div>
       <div className="gx-w-100 gx-p-3 gx-position-absolute gx-top-0 gx-left-0">
         {(id === "53" || id === "56") && <AAACard t1={safeT1} />}
@@ -47,7 +51,8 @@ const VideoSection = ({ t1, t3, t2, time }: any) => {
         {id === "54" && <AndarBaharCardOnVideo t3={safeT3} />}
         {id === "61" && <OneDayCard t2={safeT2} />}
       </div>
-      <div
+      {isExtraGame && <div className="casino-reference-cards"><LiveCasinoCards gameId={id} round={safeT1} /></div>}
+      {isExtraGame ? <FlipClock value={t1?.autotime ?? time} /> : <div
         className=" gx-position-absolute"
         style={{ bottom: 16, right: "50%" }}>
         <div className="flip-countdown theme-dark size-small">
@@ -63,7 +68,7 @@ const VideoSection = ({ t1, t3, t2, time }: any) => {
             </span>
           </span>
         </div>
-      </div>
+      </div>}
     </Card>
   );
 };

@@ -560,3 +560,36 @@
     gap: 0px;
   }
 }
+.casino-player-cards {
+  display: inline-block;
+  margin: 4px 10px 4px 0;
+  color: white;
+  vertical-align: top;
+}
+
+.casino-player-cards > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.casino-video-missing {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  color: white;
+  background: #151515;
+}
+
+.casino-video-card .casino-reference-cards {
+  position: absolute;
+  top: 9px;
+  left: 8px;
+  z-index: 5;
+  max-width: calc(100% - 96px);
+}
+
+.casino-video-card:has(.casino-live-cards--card32) .casino-video-missing {
+  min-height: 320px;
+}
+.casino-video-card:has(.casino-live-cards__card.is-face) .casino-video-missing { color: transparent; }

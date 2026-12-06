@@ -13,7 +13,7 @@ type ExposureModalProps = {
 
 const ExposureModal = ({ open, onClose, isLoading, bets = [] }: ExposureModalProps) => {
   const groupedBets = useMemo(() => {
-    return bets.reduce((acc: Record<string, any[]>, item: any) => {
+    return (Array.isArray(bets) ? bets : []).reduce((acc: Record<string, any[]>, item: any) => {
       const key = item?.marketType || "Other";
       if (!acc[key]) acc[key] = [];
       acc[key].push(item);

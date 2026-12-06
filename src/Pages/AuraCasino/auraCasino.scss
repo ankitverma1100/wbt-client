@@ -1,0 +1,83 @@
+.aura-casino {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 12px 32px;
+}
+
+.aura-casino__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.aura-casino__header h1,
+.aura-casino__section h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.aura-casino__header a,
+.aura-casino__lobby-link {
+  color: var(--bg-color, #24617c);
+  font-weight: 700;
+}
+
+.aura-casino__section { margin-bottom: 24px; }
+.aura-casino__section h2 { margin-bottom: 12px; }
+
+.aura-casino__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.aura-casino__card {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #16132a;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+}
+
+.aura-casino__card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.58;
+  object-fit: cover;
+}
+
+.aura-casino__card span {
+  display: block;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aura-casino__card:hover,
+.aura-casino__card:focus-visible { outline: 3px solid var(--bg-color, #24617c); }
+
+.aura-casino__frame {
+  display: block;
+  width: 100%;
+  height: max(520px, calc(100dvh - 180px));
+  border: 0;
+  background: #10151d;
+}
+
+.aura-casino__message {
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+  padding: 20px;
+  background: #10151d;
+  color: white;
+  text-align: center;
+}
+
+@media (min-width: 769px) {
+  .aura-casino__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

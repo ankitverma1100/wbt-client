@@ -47,7 +47,7 @@
     gap: 12px;
     padding: 13px 18px;
     border: none;
-    justify-content: start;
+    justify-content: space-between;
     background: var(--primary-color);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     color: white;
@@ -65,6 +65,15 @@
       opacity: 1;
       cursor: pointer;
       position: relative;
+      order: 2;
+      margin-left: auto;
+      float: none;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      color: #fff;
 
       svg {
         width: 18px;
@@ -75,6 +84,7 @@
     .login-logo {
       height: 32px;
     }
+    .menu-logo { order: 1; min-width: 0; }
   }
 
   /* ================= BODY ================= */

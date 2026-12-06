@@ -5,51 +5,56 @@ import "./style.scss"
 const MENU_ITEMS = [
   {
     to: "/main/matches",
-    img: "/img/menu-img/inplay.png",
+    sprite: 0,
     label: "In Play",
   },
   {
     to: "/main/casino",
-    img: "/img/menu-img/casino.png",
+    sprite: 1,
     label: "Casino",
   },
   {
+    to: "/main/aura-casino/lottery/aviator",
+    img: "/assets/casino/aviator-ai.png",
+    label: "Aviator",
+  },
+  {
     to: "/main/matka",
-    img: "/img/menu-img/matka.png",
+    sprite: 2,
     label: "Matka",
   },
   {
     to: "/main/statement",
-    img: "/img/menu-img/statement.png",
+    sprite: 3,
     label: "Statement",
   },
   {
     to: "/main/ledger",
-    img: "/img/menu-img/ledger.png",
+    sprite: 4,
     label: "Ledger",
   },
   {
     to: "/main/profile",
-    img: "/img/menu-img/profile.png",
+    sprite: 5,
     label: "Profile",
   },
   {
     to: "/main/rules",
-    img: "/img/menu-img/rules.png",
+    sprite: 6,
     label: "Rules",
   },
   {
     to: "/main/changepassword",
-    img: "/img/menu-img/password.png",
+    sprite: 7,
     label: "Password",
   },
 ];
 
-const MenuCard = ({ to, img, label }: (typeof MENU_ITEMS)[number]) => (
+const MenuCard = ({ to, img, sprite, label }: (typeof MENU_ITEMS)[number]) => (
   <div className="col-6">
     <Link to={to}>
       <div className="menu-img-wrap">
-        <img src={img} alt={label} loading="lazy" />
+        {sprite === undefined ? <img src={img} alt={label} loading="lazy" /> : <span aria-hidden="true" className={`menu-sprite menu-sprite--${sprite}`} />}
       </div>
       <span>{label}</span>
     </Link>

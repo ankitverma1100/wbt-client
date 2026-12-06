@@ -101,7 +101,7 @@ const MatchBets = () => {
                   letterSpacing: 1,
                   padding: "5px",
                 }}>
-                MATCH BETS
+                <span className="bets-rainbow-text">MATCH BETS</span>
               </td>
             </tr>
             <tr>
@@ -178,6 +178,8 @@ const MatchBets = () => {
                       textAlign: "center",
                       borderRight: "1px solid #3d8282",
                       borderBottom: "1px solid #3d8282",
+                      color: items?.back ? "#087233" : "#8b1024",
+                      fontWeight: 700,
                     }}>
                     {items?.back ? "LAGAI" : "KHAI"}
                   </td>
@@ -236,7 +238,7 @@ const MatchBets = () => {
                   letterSpacing: 1,
                   padding: "5px",
                 }}>
-                FANCY BETS
+                <span className="bets-rainbow-text">FANCY BETS</span>
               </td>
             </tr>
             <tr>

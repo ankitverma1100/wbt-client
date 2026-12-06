@@ -32,6 +32,30 @@
                 object-fit: contain;
                 display: block;
             }
+
+            .menu-sprite {
+                display: block;
+                height: 90px;
+                width: 90px;
+                padding: 0;
+                background-image: url("/assets/casino/wbt-home-menu-ai.png");
+                background-size: 400% 200%;
+                background-repeat: no-repeat;
+            }
+
+            .menu-sprite--0 { background-position: 0 0; }
+            .menu-sprite--1 { background-position: 33.333% 0; }
+            .menu-sprite--2 { background-position: 66.667% 0; }
+            .menu-sprite--3 {
+                width: 78px;
+                height: 78px;
+                background-position: 100% 0;
+                transform: translateX(3px);
+            }
+            .menu-sprite--4 { background-position: 0 100%; }
+            .menu-sprite--5 { background-position: 33.333% 100%; }
+            .menu-sprite--6 { background-position: 66.667% 100%; }
+            .menu-sprite--7 { background-position: 100% 100%; }
         }
 
         span {

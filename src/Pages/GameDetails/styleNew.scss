@@ -286,6 +286,40 @@ $model-header: var(--model-header);
   background: linear-gradient(var(--primary-color) 0, #000 100%);
 }
 
+.game-details-page .bets-rainbow-text {
+  display: inline-block;
+  background: linear-gradient(90deg, #ff5e61, #ffe05a, #64e889, #5cd8ff, #d590ff, #ff5e61);
+  background-size: 240% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: bets-rainbow 7s ease-in-out infinite alternate;
+}
+
+.game-details-page .tv-header a,
+.game-details-page .tv-header p {
+  background: linear-gradient(90deg, #ff4d4d, #ffe350, #63ef8b, #4bd4ff, #e07aff, #ff4d4d);
+  background-size: 240% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: bets-rainbow 4s linear infinite;
+  cursor: pointer;
+}
+
+@keyframes bets-rainbow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-details-page .bets-rainbow-text,
+  .game-details-page .tv-header a,
+  .game-details-page .tv-header p { animation: none; }
+}
+
 .theme-gradient-button {
   background: linear-gradient(var(--primary-color) 0, #000 100%);
   border: none;

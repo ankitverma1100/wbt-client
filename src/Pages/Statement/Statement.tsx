@@ -354,11 +354,9 @@ const Statement = () => {
 
 
             {/* FOOTERS */}
-            {[1, 2].map((i) => (
-                <div className="statement-footer" key={i}>
-                    <button onClick={() => nav(-1)}>Back To Main Menu</button>
-                </div>
-            ))}
+            <div className="statement-footer">
+                <button onClick={() => nav("/main/dashboard")}>Back To Main Menu</button>
+            </div>
         </main>
     );
 };

@@ -245,6 +245,26 @@
   }
 }
 
+@media (max-width: 480px) {
+  .main_casino_row.extra-casino-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-right: 0;
+    margin-left: 0;
+    overflow-x: clip;
+  }
+
+  .main_casino_row.extra-casino-page > .ant-col,
+  .main_casino_row.extra-casino-page .teen-patti-container,
+  .main_casino_row.extra-casino-page .casino-video-frame,
+  .main_casino_row.extra-casino-page .casino-video-missing {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
 .ant-modal-content {
   padding: 0px !important;
   .ant-modal-header {

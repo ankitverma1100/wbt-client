@@ -1,4 +1,6 @@
 .teen-patti-container {
+    min-width: 0;
+    max-width: 100%;
     font-family: "Outfit", sans-serif;
     color: #fff;
     padding: 0;
@@ -181,6 +183,7 @@
         display: flex;
         justify-content: flex-end;
         gap: 5px;
+        flex-wrap: wrap;
         min-height: 45px;
         margin-bottom: 10px;
     }
@@ -230,8 +233,15 @@
     }
 
     // Open Bets
-    .tp-open-bets-table {
+    .tp-open-bets-scroll {
         width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tp-open-bets-table {
+        min-width: 630px;
         border-collapse: collapse;
 
         th {

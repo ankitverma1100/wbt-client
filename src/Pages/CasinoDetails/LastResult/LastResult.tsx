@@ -94,6 +94,7 @@ const LastResult = ({ matchId, casinoName }: Props) => {
             <div className="tp-header center-title">
                 <h3 className="tp-header-title">OPEN BETS</h3>
             </div>
+            <div className="tp-open-bets-scroll" role="region" aria-label="Open bets" tabIndex={0}>
             <table className="tp-open-bets-table">
                 <thead>
                     <tr>
@@ -133,6 +134,7 @@ const LastResult = ({ matchId, casinoName }: Props) => {
                     })}
                 </tbody>
             </table>
+            </div>
         </div>
     );
 };

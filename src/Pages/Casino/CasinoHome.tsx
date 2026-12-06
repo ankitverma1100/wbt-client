@@ -1,6 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import "./style.scss";
 import { useCasinoListQuery } from "../../store/service/userServices/userServices";
+import { indianCasinoGames } from "../AuraCasino/indianCasinoGames";
+import { lotteryGames } from "../AuraCasino/lotteryGames";
 
 const CasinoHome = () => {
   const nav = useNavigate();
@@ -8,13 +10,7 @@ const CasinoHome = () => {
 
   const activeTableIds = data?.data?.map((item) => String(item.tableId)) || [];
   const activeTableIdSet = new Set(activeTableIds);
-
-  const virtualCasino = [
-    { img: "/img/casino/aviator.webp", name: "AVIATOR" },
-    { img: "/img/casino/dus-ka-dum.webp", name: "DUS KA DUM" },
-    { img: "/img/casino/teen-patti.webp", name: "TEEN PATTI" },
-    { img: "/img/casino/andar-bahar.webp", name: "ANDAR BAHAR" },
-  ];
+  const additionalGameIds = new Set(["58", "70", "59"]);
 
   const liveCasino = [
     { id: "52", img: "/img/casino/dragon-tiger.webp", name: "DRAGON TIGER" },
@@ -27,6 +23,9 @@ const CasinoHome = () => {
     { id: "100", img: "/img/casino/worli-matka.webp", name: "WORLI MATKA" },
     { id: "55", img: "/img/casino/lucky-a.webp", name: "LUCKY7A" },
     { id: "3", img: "/img/casino/3-card-jugdment.webp", name: "3 CARD JUDGEMENT" },
+    { id: "58", img: "/assets/casino/indian/card32.jpg", name: "32 CARDS A" },
+    { id: "70", img: "/assets/casino/indian/baccarat-new.avif", name: "BACCARAT 2" },
+    { id: "59", img: "/assets/casino/indian/poker2020-new.avif", name: "POKER 20-20" },
   ];
 
   return (
@@ -36,7 +35,7 @@ const CasinoHome = () => {
 
       <div className="casino-grid">
         {liveCasino
-          .filter((item) => activeTableIdSet.has(item.id))
+          .filter((item) => activeTableIdSet.has(item.id) || additionalGameIds.has(item.id))
           .map((item) => (
             <div key={item.id} className="casino-grid-item">
               <div
@@ -50,15 +49,21 @@ const CasinoHome = () => {
           ))}
       </div>
 
-      {/* ===== VIRTUAL CASINO ===== */}
-      <div className="casino-section-title">VIRTUAL CASINO</div>
-
+      <div className="casino-section-title">AURA CASINO</div>
       <div className="casino-grid">
-        {virtualCasino.map((item, index) => (
-          <div key={index} className="casino-grid-item">
-            <div className="casino-card">
-              <img src={item.img} alt={item.name} />
-              <div className="casino-card-title">{item.name}</div>
+        {indianCasinoGames.map((game) => (
+          <div className="casino-grid-item" key={game.id}>
+            <div className="casino-card active" onClick={() => nav(`/main/aura-casino/indian/${game.id}`)}>
+              <img src={game.image} alt={game.name} loading="lazy" />
+              <div className="casino-card-title">{game.name}</div>
+            </div>
+          </div>
+        ))}
+        {lotteryGames.map((game) => (
+          <div className="casino-grid-item" key={game.id}>
+            <div className="casino-card active" onClick={() => nav(`/main/aura-casino/lottery/${game.id}`)}>
+              <img src={game.image} alt={game.name} loading="lazy" />
+              <div className="casino-card-title">{game.name}</div>
             </div>
           </div>
         ))}

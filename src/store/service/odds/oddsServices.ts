@@ -49,7 +49,7 @@ export const oddsData = createApi({
     }),
     getResultRoundWise: build.mutation<resultRoundWise, string>({
       query: (agrs) => ({
-        url: `/betfair_api/casino/result-round-id-wise/${agrs}`,
+        url: `${import.meta.env.VITE_CASINO_ODDS_API}/betfair_api/casino/result-round-id-wise/${agrs}`,
         method: "GET",
       }),
     }),
