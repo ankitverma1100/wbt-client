@@ -33,11 +33,12 @@ interface oddsResponse {
   Bookmaker: BookmakerData[]
   Fancy: any[]
   Fancy2: Fancy2[]
-  Fancy3: any[]
+  Fancy3: Fancy2[]
+  CricketCasino: Fancy2[]
   Khado: any[]
   Ball: any[]
   Meter: any[]
-  OddEven: any[]
+  OddEven: Fancy2[]
   BallByBall: any[]
 }
 

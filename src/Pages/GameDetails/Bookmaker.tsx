@@ -14,7 +14,6 @@ interface Props {
   ) => void;
   focusAmountInput: () => void;
   oddsPnl: OdssPnl[] | undefined;
-  minMax: any;
   sseMarketLimits?: Record<string, any>;
 }
 
@@ -23,7 +22,6 @@ const Bookmaker = ({
   handleBetData,
   focusAmountInput,
   oddsPnl,
-  minMax,
   sseMarketLimits,
 }: Props) => {
   const filteredBookData = (oddsData || []).filter(Boolean);
@@ -81,12 +79,6 @@ const Bookmaker = ({
     }
   }
 
-  const minMaxData = minMax?.find(
-    (item: any) => item?.marketid === oddsData?.[0]?.mid
-  );
-  const sseLimit = oddsData?.[0]?.mid
-    ? sseMarketLimits?.[oddsData?.[0]?.mid]
-    : undefined;
 
   const formatMax = (value?: number) => {
     if (value === undefined || value === null) return "";
@@ -104,8 +96,8 @@ const Bookmaker = ({
     return String(value);
   };
 
-  const displayMax = sseLimit?.maxBet ?? minMaxData?.maxbet;
-  const displayMin = sseLimit?.minBet ?? minMaxData?.minbet;
+  const displayMax = oddsData?.[0]?.maxBet;
+  const displayMin = oddsData?.[0]?.minBet;
 
   return (
     <div className="overflow-responsive">

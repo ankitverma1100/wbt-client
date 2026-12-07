@@ -11,7 +11,9 @@ import React from "react";
 
 interface Fancy2 {
   sid: string;
-  srno: number;
+  srno: string;
+  maxBet?: number;
+  minBet?: number;
   nation: string;
   gstatus: string;
   l1: number;
@@ -36,16 +38,18 @@ interface Props {
     date: any
   ) => void;
   focusAmountInput: () => void;
-  minMax: any;
   sseFancyLimits?: Record<string, any>;
+  title?: string;
+  marketName?: string;
 }
 
 const Session = ({
   oddsData,
   handleBetData,
   focusAmountInput,
-  minMax,
   sseFancyLimits,
+  title = "Session",
+  marketName = "Fancy2",
 }: Props) => {
   const { id } = useParams() as { id: string };
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -75,7 +79,7 @@ const Session = ({
       <table className="bookmaker-table bet-table session-table" width="100%">
         <thead>
           <tr>
-            <th className="bm-head "><span className="text-blink">SESSION</span></th>
+            <th className="bm-head "><span className="text-blink">{title.toUpperCase()}</span></th>
             <th className="bm-head bm-khai">NOT</th>
             <th className="bm-head bm-lagai">YES</th>
           </tr>
@@ -85,10 +89,6 @@ const Session = ({
           {[...(oddsData || [])]
             .sort((a, b) => Number(a.srno) - Number(b.srno))
             .map((session, index) => {
-              const minMaxData = minMax?.find(
-                (item: any) => item?.fancyid === session?.sid
-              );
-              const sseLimit = session?.sid ? sseFancyLimits?.[session.sid] : undefined;
 
               const suspended =
                 session?.gstatus?.toLowerCase() === "suspended";
@@ -105,10 +105,10 @@ const Session = ({
                         <div className="session-details">
                           <span className="session-text">{session.nation}</span>
                           <span className="session-max">
-                            MAX : {sseLimit?.maxBet ?? minMaxData?.maxbet}
+                            MAX : {session?.maxBet ?? "-"}
                           </span>
                           <span className="session-max" style={{ marginLeft: 8 }}>
-                            MIN : {sseLimit?.minBet ?? minMaxData?.minbet}
+                            MIN : {session?.minBet ?? "-"}
                           </span>
                         </div>
 
@@ -127,12 +127,12 @@ const Session = ({
                     <td
                       className="bm-lay"
                       onClick={() => {
-                        if (!suspended) {
+                        if (!suspended && session.l1) {
                           handleBetData(
                             true,
                             false,
                             session.l1,
-                            "Fancy2",
+                            marketName,
                             session.sid,
                             session.ls1,
                             session.mid,
@@ -152,12 +152,12 @@ const Session = ({
                     <td
                       className="bm-back"
                       onClick={() => {
-                        if (!suspended) {
+                        if (!suspended && session.b1) {
                           handleBetData(
                             true,
                             true,
                             session.b1,
-                            "Fancy2",
+                            marketName,
                             session.sid,
                             session.bs1,
                             session.mid,

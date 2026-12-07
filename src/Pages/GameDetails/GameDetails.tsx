@@ -15,9 +15,9 @@ import {useBetPlacedMutation, useGetOddsPnlQuery,} from "../../store/service/use
 import {Modal} from "antd";
 import BetplaceMobNew from "./BetplaceMobNew";
 import Marquee from "react-fast-marquee";
-import {useFancyMinMaxQuery, useMarketMinMaxQuery,} from "../../store/service/helperServices";
 import { toast } from "react-toastify";
 import FancySSE from "./FancySSE";
+import { useOddsSocket } from "../../store/service/odds/useOddsSocket";
 
 const GameDetails = () => {
     const {id} = useParams() as { id: string };
@@ -73,15 +73,14 @@ const GameDetails = () => {
     const amountInputRef = useRef<HTMLInputElement>(null);
 
     /* ================= API ================= */
-    const {data: oddsData} = useOddsDataQuery(id, {pollingInterval: 1000});
+    const oddsLive = useOddsSocket(id);
+    const {data: oddsData} = useOddsDataQuery(id, {pollingInterval: oddsLive ? 0 : 1000});
     const {data: oddsPnl} = useGetOddsPnlQuery(
         {matchId: id ?? ""},
         {pollingInterval: 1000}
     );
 
     const {data: userIp} = useGetIpfyQuery();
-    const {data: marketMinMax} = useMarketMinMaxQuery(id, {pollingInterval: 5000});
-    const {data: fancyMinMax} = useFancyMinMaxQuery(id, {pollingInterval: 5000});
 
     const [trigger, {data: betplaceData, isLoading}] =
         useBetPlacedMutation();
@@ -268,7 +267,6 @@ const GameDetails = () => {
                     handleBetData={handleBetData}
                     focusAmountInput={focusAmountInput}
                     oddsPnl={oddsPnl?.data}
-                    minMax={marketMinMax?.data}
                     sseMarketLimits={sseMarketLimits}
                 />
 
@@ -285,9 +283,11 @@ const GameDetails = () => {
                     oddsData={oddsData?.Fancy2}
                     handleBetData={handleBetData}
                     focusAmountInput={focusAmountInput}
-                    minMax={fancyMinMax?.data}
                     sseFancyLimits={sseFancyLimits}
                 />
+                {([['Fancy3', 'Fancy3'], ['OddEven', 'Odd Even'], ['CricketCasino', 'Cricket Casino']] as const).map(([group, title]) =>
+                    !!oddsData?.[group]?.length && <Session key={group} oddsData={oddsData[group]} title={title} marketName={group} handleBetData={handleBetData} focusAmountInput={focusAmountInput} sseFancyLimits={sseFancyLimits} />
+                )}
 
                 {/* 🔴 AMOUNT BAR */}
                 {showAmount && (
